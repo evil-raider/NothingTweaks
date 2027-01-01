@@ -6,6 +6,11 @@
     <string name="status_active_desc">Hooks wurden erfolgreich geladen.</string>
     <string name="status_inactive_desc">Aktiviere Nothing Tweaks in LSPosed, wähle die Ziel-Apps aus und starte dann neu.</string>
 
+    <!-- Settings Integration -->
+    <string name="cat_settings_integration">Einstellungen-Integration</string>
+    <string name="pref_integrate_settings_title">In Einstellungen anzeigen</string>
+    <string name="pref_integrate_settings_summary">Nothing Tweaks oben in den Systemeinstellungen anzeigen. Sie können das App-Symbol bei Bedarf selbst im Launcher ausblenden.</string>
+
     <!-- System -->
     <string name="category_system">System</string>
     
@@ -14,6 +19,15 @@
     
     <string name="pref_advanced_power_menu_title">Erweitertes Power-Menü</string>
     <string name="pref_advanced_power_menu_summary">Zeige Optionen zum Neustart in Recovery und Bootloader im Power-Menü.</string>
+    <string name="pref_power_double_tap_title">Ein/Aus-Taste Doppeltipp neu belegen</string>
+    <string name="pref_power_double_tap_summary">Benutzerdefinierte App anstelle der Standardkamera öffnen</string>
+    <string name="pref_power_double_tap_app_title">Anwendung für Doppeltipp</string>
+    <string name="pref_power_double_tap_app_summary">Tippen, um eine Anwendung auszuwählen</string>
+    <string name="dialog_select_app">Anwendung auswählen</string>
+    <string name="search_apps">Apps durchsuchen…</string>
+    <string name="no_apps_found">Keine Apps gefunden</string>
+    <string name="search_features">Funktionen durchsuchen</string>
+    <string name="no_features_found">Keine passenden Funktionen</string>
 
     <!-- Lockscreen -->
     <string name="cat_lockscreen">Sperrbildschirm</string>
@@ -30,6 +44,16 @@
     <string name="title_hide_lockscreen_clock">Uhr ausblenden</string>
     <string name="summary_hide_lockscreen_clock">Verstecke die Uhr auf dem Sperrbildschirm. Nützlich bei Verwendung von Drittanbieter-Apps für Tiefeneffekt-Hintergrundbilder.</string>
 
+    <string name="pref_lockscreen_charging_info_title">Zusätzliche Ladeinformationen auf dem Sperrbildschirm</string>
+    <string name="pref_lockscreen_charging_info_summary">Echtzeit-Wattzahl, Stromstärke, Spannung und Temperatur beim Laden auf dem Sperrbildschirm anzeigen.</string>
+
+    <string name="pref_lockscreen_double_tap_to_sleep_title">Doppeltippen zum Ausschalten</string>
+    <string name="pref_lockscreen_double_tap_to_sleep_summary">Tippen Sie doppelt auf einen freien Bereich des Sperrbildschirms, um den Bildschirm auszuschalten.</string>
+
+    <string name="pref_lockscreen_double_tap_to_wake_title">Doppeltippen zum Aktivieren</string>
+    <string name="pref_lockscreen_double_tap_to_wake_summary">Tippen Sie doppelt auf den Bildschirm, um das Gerät zu aktivieren.\n\nHINWEIS: Sie müssen „Zum Einblenden des Sperrbildschirms tippen“ in Telefoneinstellungen → Sperrbildschirm aktivieren.</string>
+
+
     <!-- Navigation -->
     <string name="cat_navigation">Navigation</string>
 
@@ -39,8 +63,8 @@
     <string name="title_hide_ime_bar">Tastaturplatz ausblenden</string>
     <string name="summary_hide_ime_bar">Entfernt den leeren Platz unter der Tastatur und versteckt die Navigationsleiste beim Tippen</string>
 
-    <string name="pref_back_gesture_kill_title">Langes Wischen zurück, um App zu beenden</string>
-    <string name="pref_back_gesture_kill_summary">Halte die Zurück-Wischgeste und lasse sie dann los, um die Vordergrund-App sofort zu beenden.</string>
+    <string name="pref_back_gesture_kill_title">Zurück halten, um App zu beenden</string>
+    <string name="pref_back_gesture_kill_summary">Halte die Zurück-Geste oder Zurück-Taste, um die Vordergrund-App zu beenden.</string>
 
     <!-- Status bar -->
     <string name="cat_statusbar">Statusleiste</string>
@@ -51,8 +75,14 @@
     <string name="pref_max_notif_icons_title">Limit für Benachrichtigungssymbole</string>
     <string name="pref_max_notif_icons_summary">Maximale Anzahl an Benachrichtigungssymbolen in der Statusleiste und auf dem AOD. Leer lassen für Standard.</string>
 
-    <string name="pref_reduce_edge_padding_title">Randabstand reduzieren</string>
-    <string name="pref_reduce_edge_padding_summary">Reduziert den leeren Platz am linken und rechten Rand der Statusleiste.</string>
+    <string name="pref_status_bar_padding_title">Statusleisten-Randabstand</string>
+    <string name="pref_status_bar_padding_summary">Ganz nach links für Standard schieben</string>
+    <string name="status_bar_padding_default">Standard</string>
+
+    <string name="pref_status_bar_brightness_title">Helligkeitsregler in Statusleiste</string>
+    <string name="pref_status_bar_brightness_summary">Horizontal über die Statusleiste wischen, um die Bildschirmhelligkeit anzupassen.</string>
+    <string name="pref_status_bar_double_tap_to_sleep_title">Doppeltippen zum Ausschalten</string>
+    <string name="pref_status_bar_double_tap_to_sleep_summary">Tippen Sie doppelt auf die Statusleiste, um den Bildschirm auszuschalten.</string>
 
     <!-- Status bar clock -->
     <string name="cat_clock">Uhr in der Statusleiste</string>
@@ -66,21 +96,50 @@
     <string name="pref_clock_text">Eigener Text</string>
     <string name="pref_clock_text_desc">Eigener Text nach der Uhrzeit. Leer lassen für keinen Text. Max. 24 Zeichen.</string>
 
-    <!-- Volume -->
-    <string name="cat_volume">Lautstärke</string>
+
+        <!-- Network Traffic -->
+    <string name="cat_network_traffic">Netzwerkgeschwindigkeitsanzeige</string>
+    <string name="pref_network_traffic_title">Netzwerkgeschwindigkeitsanzeige</string>
+    <string name="pref_network_traffic_summary">Echtzeit-Upload- und Download-Geschwindigkeiten in der Statusleiste anzeigen</string>
+    <string name="pref_network_traffic_position_title">Position</string>
+    <string name="network_traffic_position_left">Neben der Uhr (Links)</string>
+    <string name="network_traffic_position_right">Neben Akku &amp; Symbolen (Rechts)</string>
+    <string name="pref_network_traffic_mode_title">Anzeigemodus</string>
+    <string name="network_traffic_mode_combined">Kombinierte Geschwindigkeit (z. B. 1,2 MB/s)</string>
+    <string name="network_traffic_mode_separate">Getrennter Upload &amp; Download (z. B. ▲ 20K ▼ 1,2M)</string>
+    <string name="pref_network_traffic_autohide_title">Bei Inaktivität automatisch ausblenden</string>
+    <string name="pref_network_traffic_autohide_summary">Anzeige ausblenden, wenn das Netzwerk inaktiv ist (&lt; 1 KB/s)</string>
+    <string name="pref_network_traffic_show_arrows_title">Aktivitätspfeile anzeigen</string>
+    <string name="pref_network_traffic_show_arrows_summary">▲- und ▼-Pfeile anstelle von U/D-Beschriftungen anzeigen (nur getrennter Modus)</string>
+
+    <!-- Battery & Charging -->
+    <string name="cat_battery">Akku &amp; Laden</string>
+    <string name="pref_battery_cap_title">Ladelimit</string>
+    <string name="pref_battery_cap_summary">Ladevorgang bei Erreichen eines festgelegten Niveaus beenden, um die Lebensdauer des Akkus zu verlängern</string>
+    <string name="pref_battery_cap_level_title">Laden stoppen bei</string>
+    <string name="pref_battery_cap_level_summary">Pausiert den Ladevorgang beim ausgewählten Prozentsatz</string>
+    <string name="pref_battery_cap_notify_title">Benachrichtigung bei Ladepause</string>
+    <string name="pref_battery_cap_notify_summary">Benachrichtigung anzeigen, wenn der Ladevorgang am Limit gestoppt wird</string>
+    <string name="pref_battery_cap_note_title">Warum das Laden auf 80 % begrenzen?</string>
+    <string name="pref_battery_cap_note_summary">Akkuforschungen zeigen, dass die Alterung von Lithium-Ionen-Zellen bei hoher Spannung (&gt;80 % / 4,2 V+) und erhöhter Temperatur deutlich beschleunigt wird. Eine Begrenzung des Ladelimits entlastet die Kathode elektrochemisch und verlangsamt das Wachstum der SEI-Schicht, was die Zyklenlebensdauer Ihres Akkus mehr als verdoppeln kann.</string>
 
     <string name="pref_volume_timeout">Timeout des Lautstärkepanels</string>
     <string name="pref_volume_timeout_desc">Millisekunden, bis das Lautstärkepanel ausgeblendet wird. Leer lassen für Standard (3000 ms).</string>
+    <string name="pref_disable_safe_volume_title">Sicherheitslautstärke-Warnung deaktivieren</string>
+    <string name="pref_disable_safe_volume_summary">Die Warnung vor hoher Lautstärke und die Lautstärkebegrenzung dauerhaft deaktivieren.</string>
+    <string name="pref_volume_both_for_torch_title">Beide Lautstärketasten für Taschenlampe</string>
+    <string name="pref_volume_both_for_torch_summary">Beide Lautstärketasten bei ausgeschaltetem Bildschirm gleichzeitig drücken, um die Taschenlampe umzuschalten.</string>
 
     <!-- Screenshots & recording -->
     <string name="cat_capture">Screenshots &amp; Bildschirmaufnahme</string>
+
+    <string name="pref_disable_flag_secure">Screenshots &amp; Aufnahme überall erlauben</string>
+    <string name="pref_disable_flag_secure_desc">Ermöglicht das Erstellen von Screenshots, Bildschirmaufnahmen und Streaming in eingeschränkten Apps und im gesamten System.</string>
 
     <string name="pref_watermark">Seriennummer zu Screenshots hinzufügen</string>
     <string name="pref_watermark_desc">Standardmäßig deaktiviert. Wenn aktiviert, wird \"SN:\" + Ihre Geräteseriennummer auf jeden Screenshot gezeichnet.</string>
 
     <string name="pref_record_limit">Qualität der Bildschirmaufnahme</string>
-    <string name="pref_record_limit_desc">Erzwingt eine Auflösungs- oder Bildratenbegrenzung im ScreenMediaRecorder. Deaktiviert belässt das Standardverhalten unangetastet.</string>
-    
     <string name="record_limit_off">Aus — Standard beibehalten</string>
     <string name="record_limit_720p">720p</string>
     <string name="record_limit_60fps_1080p">1080p / 60fps</string>
@@ -96,7 +155,6 @@
 
     <string name="pref_fp_color">Eigene Farbe</string>
     <string name="pref_fp_color_desc">Wird verwendet, wenn Zufall ausgeschaltet ist.</string>
-
     <!-- Device Features -->
     <string name="cat_features">Gerätefunktionen</string>
 
@@ -122,4 +180,73 @@
     <string name="pref_temp_warning_bypass_desc">Deaktiviert die System-Popups bei hohen Temperaturen.</string>
     
     <string name="restart_txt">Neustart</string>
+    <string name="reset_txt">Zurücksetzen</string>
+
+    <string name="pref_volume_steps">Lautstärkestufen anpassen</string>
+    <string name="pref_volume_steps_desc">Lautstärketasten-Stufen für Medien, Klingelton und Wecker anpassen.</string>
+    <string name="pref_volume_steps_enable">Benutzerdefinierte Lautstärkestufen aktivieren</string>
+    <string name="pref_volume_steps_media">Medien</string>
+    <string name="pref_volume_steps_ring">Klingelton</string>
+    <string name="pref_volume_steps_alarm">Wecker</string>
+    <string name="volume_steps_count">%1$d Stufen</string>
+    <string name="volume_steps_default">Standard</string>
+    <string name="pref_skip_hidden_apps_auth_title">Versteckte Apps direkt entsperren</string>
+    <string name="pref_skip_hidden_apps_auth_summary">Versteckte Apps öffnen ohne Fingerabdruck- oder Passcode-Abfrage</string>
+    <string name="icon_pack_apps_title">Nicht-monochrome Symbole</string>
+    <string name="icon_pack_apps_summary">Gewählte Apps behalten ihr Originalsymbol, alle anderen werden monochrom.</string>
+    <string name="icon_pack_monochrome_requirement">Kein monochromes Symbol</string>
+    <string name="icon_pack_select_all">Alle auswählen</string>
+    <string name="icon_pack_deselect_all">Auswahl aufheben</string>
+    <string name="icon_pack_filter_native">Unnötige ausblenden</string>
+    <string name="icon_pack_preview">Monochrome Symbole ansehen</string>
+    <string name="icon_pack_preview_off">Zurück zu den Originalsymbolen</string>
+    <string name="icon_pack_load_error">App-Liste konnte nicht geladen werden</string>
+
+    <string name="pref_hide_statusbar_icons">Weitere Statusleisten-Symbole ausblenden</string>
+    <string name="pref_hide_statusbar_icons_desc">Wählen Sie weitere Statusleisten-Symbole aus, die in Echtzeit ausgeblendet werden sollen.</string>
+    <string name="hide_icon_clock">Uhr</string>
+    <string name="hide_icon_silent">Lautlos-Modus</string>
+    <string name="hide_icon_network_type">Netzwerktyp</string>
+    <string name="hide_icon_sim1">SIM 1-Anzeige</string>
+    <string name="hide_icon_sim2">SIM 2-Anzeige</string>
+    <string name="hide_icon_alarm">Wecker</string>
+    <string name="hide_icon_dual_sim">Dual-SIM-Anzeige</string>
+    <string name="pref_screenshot_disable_flash">Screenshot-Aufblinken deaktivieren</string>
+    <string name="pref_screenshot_disable_flash_desc">Deaktiviert das weiße Aufblinken des Bildschirms beim Erstellen eines Screenshots.</string>
+
+    <!-- Essential key -->
+    <string name="pref_essential_single_title">Essential-Taste: Einmal drücken</string>
+    <string name="pref_essential_double_title">Essential-Taste: Zweimal drücken</string>
+    <string name="pref_essential_triple_title">Essential-Taste: Dreimal drücken</string>
+    <string name="pref_essential_long_title">Essential-Taste: Gedrückt halten</string>
+    <string name="pref_essential_app_title">App</string>
+    <string name="pref_essential_app_summary">App auswählen</string>
+    <string name="essential_action_default">Systemstandard</string>
+    <string name="essential_action_none">Keine Aktion</string>
+    <string name="essential_action_flashlight">Taschenlampe umschalten</string>
+    <string name="essential_action_ringer">Tonmodus wechseln</string>
+    <string name="essential_action_screenshot">Screenshot aufnehmen</string>
+    <string name="essential_action_app">App öffnen</string>
+
+    <!-- About & Developer Credits -->
+    <string name="about_category_title">Über &amp; Danksagungen</string>
+    <string name="about_developer_header">ENTWICKLER</string>
+    <string name="about_developer_name">Ayush Maurya</string>
+    <string name="about_developer_handle">Revealed SoulEven (@RevealedSoulEven)</string>
+    <string name="about_developer_url">https://github.com/RevealedSoulEven</string>
+    <string name="about_source_title">Quellcode</string>
+    <string name="about_source_summary">GitHub-Repository</string>
+    <string name="about_source_url">https://github.com/RevealedSoulEven/NothingTweaks</string>
+    <string name="about_issue_title">Problem melden</string>
+    <string name="about_issue_summary">Fehlerbericht auf GitHub einreichen</string>
+    <string name="about_issue_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
+    <string name="about_feature_title">Funktion vorschlagen</string>
+    <string name="about_feature_summary">Neue Ideen oder Funktionswünsche vorschlagen</string>
+    <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
+    <string name="about_tagline">Mit ❤ für Nothing OS gemacht</string>
+    <string name="app_version_line">Nothing Tweaks v%1$s</string>
+    <string name="toast_root_required">Root-Berechtigung nicht erteilt</string>
+    <string name="toast_browser_unavailable">Browser kann nicht geöffnet werden</string>
+    <string name="toast_settings_scope">In die Einstellungen integriert. (Stelle sicher, dass \'Einstellungen\' im LSPosed-Geltungsbereich aktiviert ist)</string>
+    <string name="toast_reboot_required">Bitte starte dein Telefon neu, um diese Funktion zu aktivieren.</string>
 </resources>

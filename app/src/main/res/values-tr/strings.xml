@@ -6,6 +6,11 @@
     <string name="status_active_desc">Hook\'lar başarıyla yüklendi.</string>
     <string name="status_inactive_desc">LSPosed\'de Nothing Tweaks\'i etkinleştirin, kapsamdaki uygulamaları seçin, ardından cihazı yeniden başlatın.</string>
 
+    <!-- Settings Integration -->
+    <string name="cat_settings_integration">Ayarlar Entegrasyonu</string>
+    <string name="pref_integrate_settings_title">Ayarlarda Göster</string>
+    <string name="pref_integrate_settings_summary">Nothing Tweaks\'i Sistem Ayarları\'nın en üstünde gösterin. İsterseniz uygulama simgesini başlatıcınızdan gizleyebilirsiniz.</string>
+
     <!-- System -->
     <string name="category_system">Sistem</string>
     
@@ -14,6 +19,15 @@
     
     <string name="pref_advanced_power_menu_title">Gelişmiş Güç Menüsü</string>
     <string name="pref_advanced_power_menu_summary">Güç menüsünde Recovery ve Bootloader\'a yeniden başlatma seçeneklerini göster.</string>
+    <string name="pref_power_double_tap_title">Güç tuşuna çift basmayı yeniden eşle</string>
+    <string name="pref_power_double_tap_summary">Varsayılan kamera yerine özel bir uygulama açın</string>
+    <string name="pref_power_double_tap_app_title">Çift basma uygulaması</string>
+    <string name="pref_power_double_tap_app_summary">Bir uygulama seçmek için dokunun</string>
+    <string name="dialog_select_app">Uygulama Seç</string>
+    <string name="search_apps">Uygulama ara…</string>
+    <string name="no_apps_found">Uygulama bulunamadı</string>
+    <string name="search_features">Özellik ara</string>
+    <string name="no_features_found">Eşleşen özellik yok</string>
 
     <!-- Lockscreen -->
     <string name="cat_lockscreen">Kilit Ekranı</string>
@@ -30,6 +44,16 @@
     <string name="title_hide_lockscreen_clock">Saati Gizle</string>
     <string name="summary_hide_lockscreen_clock">Kilit ekranından saati gizle. Derinlik efektli duvar kağıtları için üçüncü taraf uygulamaları kullanırken kullanışlıdır.</string>
 
+    <string name="pref_lockscreen_charging_info_title">Kilit ekranında ek şarj bilgisi</string>
+    <string name="pref_lockscreen_charging_info_summary">Kilit ekranında şarj olurken gerçek zamanlı watt, akım, voltaj ve sıcaklığı gösterin.</string>
+
+    <string name="pref_lockscreen_double_tap_to_sleep_title">Uyutmak için çift dokun</string>
+    <string name="pref_lockscreen_double_tap_to_sleep_summary">Ekranı kapatmak için kilit ekranında boş bir alana iki kez dokunun.</string>
+
+    <string name="pref_lockscreen_double_tap_to_wake_title">Uyandırmak için çift dokun</string>
+    <string name="pref_lockscreen_double_tap_to_wake_summary">Cihazı uyandırmak için ekrana çift dokunun.\n\nNOT: Telefon Ayarları → Kilit ekranı bölümünden \"Kilit ekranını göstermek için dokun\" seçeneğini etkinleştirmelisiniz.</string>
+
+
     <!-- Navigation -->
     <string name="cat_navigation">Gezinme</string>
 
@@ -39,8 +63,8 @@
     <string name="title_hide_ime_bar">Klavye Boşluğunu Gizle</string>
     <string name="summary_hide_ime_bar">Klavyenin altındaki boş alanı kaldırır ve yazarken gezinme tutamağını gizler</string>
 
-    <string name="pref_back_gesture_kill_title">Uygulamayı Kapatmak İçin Uzun Geri Kaydırma</string>
-    <string name="pref_back_gesture_kill_summary">Geri kaydırma hareketini basılı tutup bırakarak ön plandaki uygulamayı zorla durdurun.</string>
+    <string name="pref_back_gesture_kill_title">Uygulamayı Kapatmak İçin Geriye Basılı Tut</string>
+    <string name="pref_back_gesture_kill_summary">Ön plandaki uygulamayı zorla durdurmak için geri hareketine veya geri düğmesine basılı tutun.</string>
 
     <!-- Status bar -->
     <string name="cat_statusbar">Durum Çubuğu</string>
@@ -51,8 +75,14 @@
     <string name="pref_max_notif_icons_title">Bildirim Simgesi Sınırı</string>
     <string name="pref_max_notif_icons_summary">Durum çubuğunda ve AOD\'de gösterilecek maksimum bildirim simgesi sayısı. Varsayılan için boş bırakın.</string>
 
-    <string name="pref_reduce_edge_padding_title">Kenar Boşluğunu Azalt</string>
-    <string name="pref_reduce_edge_padding_summary">Durum çubuğunun sol ve sağ kenarlarındaki boş alanı azaltır.</string>
+    <string name="pref_status_bar_padding_title">Durum çubuğu kenar boşluğu</string>
+    <string name="pref_status_bar_padding_summary">Varsayılan için en sola kaydırın</string>
+    <string name="status_bar_padding_default">Varsayılan</string>
+
+    <string name="pref_status_bar_brightness_title">Durum Çubuğu Parlaklık Kaydırıcısı</string>
+    <string name="pref_status_bar_brightness_summary">Ekran parlaklığını ayarlamak için durum çubuğu üzerinde yatay olarak kaydırın.</string>
+    <string name="pref_status_bar_double_tap_to_sleep_title">Uyutmak için çift dokun</string>
+    <string name="pref_status_bar_double_tap_to_sleep_summary">Ekranı kapatmak için durum çubuğuna iki kez dokunun.</string>
 
     <!-- Status bar clock -->
     <string name="cat_clock">Durum Çubuğu saati</string>
@@ -66,21 +96,50 @@
     <string name="pref_clock_text">Özel metin</string>
     <string name="pref_clock_text_desc">Saatten sonra eklenecek özel metin. Boş bırakırsanız eklenmez. En fazla 24 karakter.</string>
 
-    <!-- Volume -->
-    <string name="cat_volume">Ses</string>
+
+        <!-- Network Traffic -->
+    <string name="cat_network_traffic">Ağ Hızı Göstergesi</string>
+    <string name="pref_network_traffic_title">Ağ hızı göstergesi</string>
+    <string name="pref_network_traffic_summary">Durum çubuğunda gerçek zamanlı yükleme ve indirme hızlarını göster</string>
+    <string name="pref_network_traffic_position_title">Konum</string>
+    <string name="network_traffic_position_left">Saatin yanında (Sol)</string>
+    <string name="network_traffic_position_right">Pil ve simgelerin yanında (Sağ)</string>
+    <string name="pref_network_traffic_mode_title">Görüntüleme modu</string>
+    <string name="network_traffic_mode_combined">Birleşik hız (örn. 1.2 MB/s)</string>
+    <string name="network_traffic_mode_separate">Ayrı yükleme ve indirme (örn. ▲ 20K ▼ 1.2M)</string>
+    <string name="pref_network_traffic_autohide_title">Boştayken otomatik gizle</string>
+    <string name="pref_network_traffic_autohide_summary">Ağ boştayken göstergeyi gizle (&lt; 1 KB/s)</string>
+    <string name="pref_network_traffic_show_arrows_title">Etkinlik oklarını göster</string>
+    <string name="pref_network_traffic_show_arrows_summary">U/D etiketleri yerine ▲ ve ▼ oklarını göster (yalnızca Ayrı modda)</string>
+
+    <!-- Battery & Charging -->
+    <string name="cat_battery">Pil ve Şarj</string>
+    <string name="pref_battery_cap_title">Şarj sınırı</string>
+    <string name="pref_battery_cap_summary">Pil ömrünü uzatmak için pil belirlenen seviyeye ulaştığında şarjı durdur</string>
+    <string name="pref_battery_cap_level_title">Şarjı şu seviyede durdur</string>
+    <string name="pref_battery_cap_level_summary">Seçilen yüzdede şarjı duraklatır</string>
+    <string name="pref_battery_cap_notify_title">Şarj duraklatıldı bildirimi</string>
+    <string name="pref_battery_cap_notify_summary">Şarj sınırda durdurulduğunda bir bildirim göster</string>
+    <string name="pref_battery_cap_note_title">Şarjı neden %80 ile sınırlandırmalı?</string>
+    <string name="pref_battery_cap_note_summary">Pil araştırmaları, lityum iyon hücrelerin yüksek voltajda (&gt;%80 / 4.2V+) ve yüksek sıcaklıklarda kalması durumunda bozulmanın önemli ölçüde hızlandığını göstermektedir. Şarj seviyesini sınırlandırmak, katot üzerindeki elektrokimyasal stresi hafifletir ve SEI tabakasının büyümesini yavaşlatır, bu da pilinizin genel döngü ömrünü iki kattan fazla artırabilir.</string>
 
     <string name="pref_volume_timeout">Ses paneli zaman aşımı</string>
     <string name="pref_volume_timeout_desc">Ses panelinin gizlenmesine kalan milisaniye. Varsayılan (3000 ms) için boş bırakın.</string>
+    <string name="pref_disable_safe_volume_title">Güvenli ses uyarısını devre dışı bırak</string>
+    <string name="pref_disable_safe_volume_summary">Yüksek ses uyarı iletişim kutusunu ve ses sınırını kalıcı olarak devre dışı bırakın.</string>
+    <string name="pref_volume_both_for_torch_title">Fener için her iki ses tuşu</string>
+    <string name="pref_volume_both_for_torch_summary">Ekran kapalıyken el fenerini açıp kapatmak için her iki ses düğmesine aynı anda basın.</string>
 
     <!-- Screenshots & recording -->
     <string name="cat_capture">Ekran Görüntüleri &amp; Ekran Kaydı</string>
+
+    <string name="pref_disable_flag_secure">Her yerde ekran görüntüsü ve kayda izin ver</string>
+    <string name="pref_disable_flag_secure_desc">Kısıtlanmış uygulamalarda ve tüm sistemde ekran görüntüsü alma, ekran kaydı ve yayınlamaya izin verir.</string>
 
     <string name="pref_watermark">Ekran görüntülerine seri numarası ekle</string>
     <string name="pref_watermark_desc">Varsayılan olarak kapalıdır. Açıldığında her ekran görüntüsünün üzerine "SN:" + cihaz seri numaranızı çizer.</string>
 
     <string name="pref_record_limit">Ekran Kaydı Kalitesi</string>
-    <string name="pref_record_limit_desc">ScreenMediaRecorder içinde çözünürlük veya kare hızı sınırlaması uygular. Kapalıyken varsayılan davranış değişmez.</string>
-    
     <string name="record_limit_off">Kapalı — varsayılanı koru</string>
     <string name="record_limit_720p">720p</string>
     <string name="record_limit_60fps_1080p">1080p / 60fps</string>
@@ -96,7 +155,6 @@
 
     <string name="pref_fp_color">Özel renk</string>
     <string name="pref_fp_color_desc">Rastgele kapalıyken kullanılır.</string>
-
     <!-- Device Features -->
     <string name="cat_features">Cihaz Özellikleri</string>
 
@@ -122,4 +180,73 @@
     <string name="pref_temp_warning_bypass_desc">Sistemin yüksek sıcaklık uyarı açılır pencerelerini devre dışı bırakır.</string>
     
     <string name="restart_txt">Yeniden Başlat</string>
+    <string name="reset_txt">Sıfırla</string>
+
+    <string name="pref_volume_steps">Ses Kademelerini Özelleştir</string>
+    <string name="pref_volume_steps_desc">Medya, zil sesi ve alarm için ses tuşu kademelerini özelleştirin.</string>
+    <string name="pref_volume_steps_enable">Özel ses kademelerini etkinleştir</string>
+    <string name="pref_volume_steps_media">Medya</string>
+    <string name="pref_volume_steps_ring">Zil sesi</string>
+    <string name="pref_volume_steps_alarm">Alarm</string>
+    <string name="volume_steps_count">%1$d kademe</string>
+    <string name="volume_steps_default">Varsayılan</string>
+    <string name="pref_skip_hidden_apps_auth_title">Gizli uygulamaların kilidini doğrudan aç</string>
+    <string name="pref_skip_hidden_apps_auth_summary">Parmak izi veya şifre istemeden gizli uygulamalar çekmecesini aç</string>
+    <string name="icon_pack_apps_title">Renkli simgeler</string>
+    <string name="icon_pack_apps_summary">Seçtiğiniz uygulamalar özgün simgesini korur, diğerleri tek renkli olur.</string>
+    <string name="icon_pack_monochrome_requirement">Tek renkli simge yok</string>
+    <string name="icon_pack_select_all">Tümünü seç</string>
+    <string name="icon_pack_deselect_all">Seçimi kaldır</string>
+    <string name="icon_pack_filter_native">Gereksizleri gizle</string>
+    <string name="icon_pack_preview">Tek renkli simgeleri göster</string>
+    <string name="icon_pack_preview_off">Özgün simgelere dön</string>
+    <string name="icon_pack_load_error">Uygulama listesi yüklenemedi</string>
+
+    <string name="pref_hide_statusbar_icons">Daha fazla durum çubuğu simgesini gizle</string>
+    <string name="pref_hide_statusbar_icons_desc">Gerçek zamanlı olarak gizlenecek ek durum çubuğu simgelerini seçin.</string>
+    <string name="hide_icon_clock">Saat</string>
+    <string name="hide_icon_silent">Sessiz mod</string>
+    <string name="hide_icon_network_type">Ağ türü</string>
+    <string name="hide_icon_sim1">SIM 1 göstergesi</string>
+    <string name="hide_icon_sim2">SIM 2 göstergesi</string>
+    <string name="hide_icon_alarm">Alarm</string>
+    <string name="hide_icon_dual_sim">Çift SIM göstergesi</string>
+    <string name="pref_screenshot_disable_flash">Ekran görüntüsü flaşını devre dışı bırak</string>
+    <string name="pref_screenshot_disable_flash_desc">Ekran görüntüsü alırken beyaz ekran flaşını devre dışı bırakır.</string>
+
+    <!-- Essential key -->
+    <string name="pref_essential_single_title">Essential tuşu: Tek basış</string>
+    <string name="pref_essential_double_title">Essential tuşu: Çift basış</string>
+    <string name="pref_essential_triple_title">Essential tuşu: Üç basış</string>
+    <string name="pref_essential_long_title">Essential tuşu: Uzun basış</string>
+    <string name="pref_essential_app_title">Uygulama</string>
+    <string name="pref_essential_app_summary">Bir uygulama seçin</string>
+    <string name="essential_action_default">Sistem varsayılanı</string>
+    <string name="essential_action_none">Hiçbir şey yapma</string>
+    <string name="essential_action_flashlight">El fenerini aç/kapat</string>
+    <string name="essential_action_ringer">Ses modunu değiştir</string>
+    <string name="essential_action_screenshot">Ekran görüntüsü al</string>
+    <string name="essential_action_app">Uygulama aç</string>
+
+    <!-- About & Developer Credits -->
+    <string name="about_category_title">Hakkında &amp; Emeği Geçenler</string>
+    <string name="about_developer_header">GELİŞTİRİCİ</string>
+    <string name="about_developer_name">Ayush Maurya</string>
+    <string name="about_developer_handle">Revealed SoulEven (@RevealedSoulEven)</string>
+    <string name="about_developer_url">https://github.com/RevealedSoulEven</string>
+    <string name="about_source_title">Kaynak Kodu</string>
+    <string name="about_source_summary">GitHub deposu</string>
+    <string name="about_source_url">https://github.com/RevealedSoulEven/NothingTweaks</string>
+    <string name="about_issue_title">Sorun Bildir</string>
+    <string name="about_issue_summary">GitHub üzerinden hata raporu gönderin</string>
+    <string name="about_issue_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
+    <string name="about_feature_title">Özellik İsteğinde Bulun</string>
+    <string name="about_feature_summary">Yeni fikirler veya özellik istekleri önerin</string>
+    <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
+    <string name="about_tagline">Nothing OS için ❤ ile yapıldı</string>
+    <string name="app_version_line">Nothing Tweaks v%1$s</string>
+    <string name="toast_root_required">Root izni verilmedi</string>
+    <string name="toast_browser_unavailable">Tarayıcı açılamıyor</string>
+    <string name="toast_settings_scope">Ayarlar\'a entegre edildi. (LSPosed kapsamında \'Ayarlar\'ın işaretli olduğundan emin olun)</string>
+    <string name="toast_reboot_required">Bu özelliği etkinleştirmek için lütfen telefonunuzu yeniden başlatın.</string>
 </resources>

@@ -1,0 +1,103 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/footer_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="32dp"
+    android:paddingBottom="32dp"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/btn_developer_profile"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:padding="6dp"
+        android:background="@drawable/menu_row_ripple"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/footer_dev_header"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/about_developer_header"
+            android:textAppearance="@style/TextAppearance.Nothing.MainMono"
+            android:textSize="11sp"
+            android:letterSpacing="0.08"
+            android:textColor="@color/menu_secondary" />
+
+        <TextView
+            android:id="@+id/footer_dev_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/about_developer_name"
+            android:textAppearance="@style/TextAppearance.Nothing.MainDisplay"
+            android:textSize="17sp"
+            android:textColor="@color/menu_ink" />
+
+        <TextView
+            android:id="@+id/footer_dev_handle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/about_developer_handle"
+            android:textAppearance="@style/TextAppearance.Nothing.MainDisplay"
+            android:textSize="13sp"
+            android:textColor="@color/menu_secondary" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/btn_github_project"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="13dp"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/menu_action_lens"
+            android:contentDescription="@string/about_source_title"
+            android:tooltipText="@string/about_source_title"
+            android:src="@drawable/ic_github"
+            android:tint="@color/menu_ink" />
+
+        <ImageButton
+            android:id="@+id/btn_report_bug"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="13dp"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/menu_action_lens"
+            android:contentDescription="@string/about_issue_title"
+            android:tooltipText="@string/about_issue_title"
+            android:src="@drawable/ic_bug_report"
+            android:tint="@color/menu_ink" />
+
+        <ImageButton
+            android:id="@+id/btn_request_feature"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="13dp"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/menu_action_lens"
+            android:contentDescription="@string/about_feature_title"
+            android:tooltipText="@string/about_feature_title"
+            android:src="@drawable/ic_lightbulb"
+            android:tint="@color/menu_ink" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/footer_version"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textAppearance="@style/TextAppearance.Nothing.MainMono"
+        android:textColor="@color/menu_secondary"
+        android:textSize="12sp" />
+</LinearLayout>

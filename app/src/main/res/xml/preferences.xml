@@ -2,76 +2,77 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <!-- 0. Settings Integration -->
     <PreferenceCategory
-        app:title="@string/cat_lockscreen"
+        app:key="cat_settings_integration"
+        app:title="@string/cat_settings_integration"
         app:iconSpaceReserved="false">
 
         <SwitchPreferenceCompat
-            app:key="scramble_pin"
-            app:title="@string/title_scramble_pin"
-            app:summary="@string/summary_scramble_pin"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false" />
-
-        <SwitchPreferenceCompat
-            app:key="pref_hide_lockscreen_clock"
-            app:title="@string/title_hide_lockscreen_clock"
-            app:summary="@string/summary_hide_lockscreen_clock"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false" />
-
-        <SwitchPreferenceCompat
-            app:key="disable_glimpse_ads"
-            app:title="@string/pref_glimpse_ads"
-            app:summary="@string/pref_glimpse_ads_desc"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false" />
-
-        <SwitchPreferenceCompat
-            app:key="disable_power_off_verify"
-            app:title="@string/pref_power_off_verify"
-            app:summary="@string/pref_power_off_verify_desc"
-            app:defaultValue="false"
+            app:key="pref_integrate_settings"
+            app:title="@string/pref_integrate_settings_title"
+            app:summary="@string/pref_integrate_settings_summary"
+            app:defaultValue="true"
             app:iconSpaceReserved="false" />
     </PreferenceCategory>
 
+    <!-- 1. Status Bar -->
     <PreferenceCategory
-        app:title="@string/cat_volume"
+        app:key="cat_statusbar"
+        app:title="@string/cat_statusbar"
         app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            app:key="pref_status_bar_brightness_slider"
+            app:title="@string/pref_status_bar_brightness_title"
+            app:summary="@string/pref_status_bar_brightness_summary"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_status_bar_double_tap_to_sleep"
+            app:title="@string/pref_status_bar_double_tap_to_sleep_title"
+            app:summary="@string/pref_status_bar_double_tap_to_sleep_summary"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <com.souleven.nothingos.hooks.StatusBarPaddingSeekBarPreference
+            app:key="pref_status_bar_padding"
+            app:title="@string/pref_status_bar_padding_title"
+            app:summary="@string/pref_status_bar_padding_summary"
+            app:defaultValue="-1"
+            app:min="-1"
+            android:max="20"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="false"
+            app:iconSpaceReserved="false" />
 
         <EditTextPreference
-            app:key="volume_panel_timeout"
-            app:title="@string/pref_volume_timeout"
-            app:summary="@string/pref_volume_timeout_desc"
-            app:dialogTitle="@string/pref_volume_timeout"
-            app:defaultValue=""
-            app:useSimpleSummaryProvider="false"
-            app:iconSpaceReserved="false" />
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        app:title="@string/cat_capture"
-        app:iconSpaceReserved="false">
+            app:key="pref_max_notif_icons"
+            app:title="@string/pref_max_notif_icons_title"
+            app:summary="@string/pref_max_notif_icons_summary"
+            app:dialogTitle="@string/pref_max_notif_icons_title"
+            app:dialogMessage="@string/pref_max_notif_icons_summary"
+            app:iconSpaceReserved="false"
+            app:useSimpleSummaryProvider="false" />
 
         <SwitchPreferenceCompat
-            app:key="watermark_force_on"
-            app:title="@string/pref_watermark"
-            app:summary="@string/pref_watermark_desc"
+            app:key="force_earphone_icon"
+            app:title="@string/pref_force_earphone_icon"
+            app:summary="@string/pref_force_earphone_icon_desc"
             app:defaultValue="false"
             app:iconSpaceReserved="false" />
 
-        <ListPreference
-            app:key="record_limit"
-            app:title="@string/pref_record_limit"
-            app:dialogTitle="@string/pref_record_limit"
-            app:entries="@array/record_limit_entries"
-            app:entryValues="@array/record_limit_values"
-            app:defaultValue="off"
-            app:useSimpleSummaryProvider="true"
+        <Preference
+            app:key="pref_hide_statusbar_icons"
+            app:title="@string/pref_hide_statusbar_icons"
+            app:summary="@string/pref_hide_statusbar_icons_desc"
             app:iconSpaceReserved="false" />
     </PreferenceCategory>
 
+    <!-- 2. Status Bar Clock -->
     <PreferenceCategory
+        app:key="cat_clock"
         app:title="@string/cat_clock"
         app:iconSpaceReserved="false">
 
@@ -94,12 +95,352 @@
             app:title="@string/pref_clock_text"
             app:summary="@string/pref_clock_text_desc"
             app:dialogTitle="@string/pref_clock_text"
+            app:dialogMessage="@string/pref_clock_text_desc"
             app:defaultValue=""
             app:useSimpleSummaryProvider="false"
             app:iconSpaceReserved="false" />
     </PreferenceCategory>
 
+    <!-- Network Speed Indicator -->
     <PreferenceCategory
+        app:key="cat_network_traffic"
+        app:title="@string/cat_network_traffic"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            app:key="pref_network_traffic_enabled"
+            app:title="@string/pref_network_traffic_title"
+            app:summary="@string/pref_network_traffic_summary"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <ListPreference
+            app:key="pref_network_traffic_position"
+            app:title="@string/pref_network_traffic_position_title"
+            app:summary="%s"
+            app:entries="@array/network_traffic_position_entries"
+            app:entryValues="@array/network_traffic_position_values"
+            app:defaultValue="left"
+            app:dependency="pref_network_traffic_enabled"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+
+        <ListPreference
+            app:key="pref_network_traffic_mode"
+            app:title="@string/pref_network_traffic_mode_title"
+            app:summary="%s"
+            app:entries="@array/network_traffic_mode_entries"
+            app:entryValues="@array/network_traffic_mode_values"
+            app:defaultValue="combined"
+            app:dependency="pref_network_traffic_enabled"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_network_traffic_autohide"
+            app:title="@string/pref_network_traffic_autohide_title"
+            app:summary="@string/pref_network_traffic_autohide_summary"
+            app:defaultValue="true"
+            app:dependency="pref_network_traffic_enabled"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_network_traffic_show_arrows"
+            app:title="@string/pref_network_traffic_show_arrows_title"
+            app:summary="@string/pref_network_traffic_show_arrows_summary"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <!-- 3. Device Features -->
+    <PreferenceCategory
+        app:key="cat_features"
+        app:title="@string/cat_features"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            app:key="flag_isSupportPalmTouchSleep"
+            app:title="@string/pref_palm_touch_sleep"
+            app:summary="@string/pref_palm_touch_sleep_desc"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="flag_isSupportFlipToRecord"
+            app:title="@string/pref_flip_to_record"
+            app:summary="@string/pref_flip_to_record_desc"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="flag_isSupportSupperVolume"
+            app:title="@string/pref_super_volume"
+            app:summary="@string/pref_super_volume_desc"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="flag_isSupportSteplessVolume"
+            app:title="@string/pref_stepless_volume"
+            app:summary="@string/pref_stepless_volume_desc"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            app:key="pref_volume_steps"
+            app:title="@string/pref_volume_steps"
+            app:summary="@string/pref_volume_steps_desc"
+            app:iconSpaceReserved="false" />
+
+        <ListPreference
+            app:key="pref_essential_single_action"
+            app:title="@string/pref_essential_single_title"
+            app:dialogTitle="@string/pref_essential_single_title"
+            app:entries="@array/essential_action_entries"
+            app:entryValues="@array/essential_action_values"
+            app:defaultValue="default"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            app:key="pref_essential_single_app"
+            app:title="@string/pref_essential_app_title"
+            app:summary="@string/pref_essential_app_summary"
+            app:iconSpaceReserved="false" />
+
+        <ListPreference
+            app:key="pref_essential_double_action"
+            app:title="@string/pref_essential_double_title"
+            app:dialogTitle="@string/pref_essential_double_title"
+            app:entries="@array/essential_action_entries"
+            app:entryValues="@array/essential_action_values"
+            app:defaultValue="default"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            app:key="pref_essential_double_app"
+            app:title="@string/pref_essential_app_title"
+            app:summary="@string/pref_essential_app_summary"
+            app:iconSpaceReserved="false" />
+
+        <ListPreference
+            app:key="pref_essential_triple_action"
+            app:title="@string/pref_essential_triple_title"
+            app:dialogTitle="@string/pref_essential_triple_title"
+            app:entries="@array/essential_action_entries"
+            app:entryValues="@array/essential_action_values"
+            app:defaultValue="default"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            app:key="pref_essential_triple_app"
+            app:title="@string/pref_essential_app_title"
+            app:summary="@string/pref_essential_app_summary"
+            app:iconSpaceReserved="false" />
+
+        <ListPreference
+            app:key="pref_essential_long_action"
+            app:title="@string/pref_essential_long_title"
+            app:dialogTitle="@string/pref_essential_long_title"
+            app:entries="@array/essential_action_entries"
+            app:entryValues="@array/essential_action_values"
+            app:defaultValue="default"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            app:key="pref_essential_long_app"
+            app:title="@string/pref_essential_app_title"
+            app:summary="@string/pref_essential_app_summary"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <!-- 4. Navigation -->
+    <PreferenceCategory
+        app:key="cat_navigation"
+        app:title="@string/cat_navigation"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            app:key="pref_back_gesture_kill"
+            app:title="@string/pref_back_gesture_kill_title"
+            app:summary="@string/pref_back_gesture_kill_summary"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_hide_ime_bar"
+            app:title="@string/title_hide_ime_bar"
+            app:summary="@string/summary_hide_ime_bar"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="transparent_nav_bar"
+            app:title="@string/pref_transparent_nav_bar"
+            app:summary="@string/pref_transparent_nav_bar_desc"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <!-- 5. Lockscreen -->
+    <PreferenceCategory
+        app:key="cat_lockscreen"
+        app:title="@string/cat_lockscreen"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            app:key="pref_lockscreen_double_tap_to_sleep"
+            app:title="@string/pref_lockscreen_double_tap_to_sleep_title"
+            app:summary="@string/pref_lockscreen_double_tap_to_sleep_summary"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_lockscreen_double_tap_to_wake"
+            app:title="@string/pref_lockscreen_double_tap_to_wake_title"
+            app:summary="@string/pref_lockscreen_double_tap_to_wake_summary"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_lockscreen_charging_info"
+            app:title="@string/pref_lockscreen_charging_info_title"
+            app:summary="@string/pref_lockscreen_charging_info_summary"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="scramble_pin"
+            app:title="@string/title_scramble_pin"
+            app:summary="@string/summary_scramble_pin"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="disable_power_off_verify"
+            app:title="@string/pref_power_off_verify"
+            app:summary="@string/pref_power_off_verify_desc"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_hide_lockscreen_clock"
+            app:title="@string/title_hide_lockscreen_clock"
+            app:summary="@string/summary_hide_lockscreen_clock"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="disable_glimpse_ads"
+            app:title="@string/pref_glimpse_ads"
+            app:summary="@string/pref_glimpse_ads_desc"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <!-- 6. AI & Misc -->
+    <PreferenceCategory
+        app:key="cat_ai_misc"
+        app:title="@string/cat_ai_misc"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            app:key="pref_volume_both_for_torch"
+            app:title="@string/pref_volume_both_for_torch_title"
+            app:summary="@string/pref_volume_both_for_torch_summary"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_disable_safe_volume"
+            app:title="@string/pref_disable_safe_volume_title"
+            app:summary="@string/pref_disable_safe_volume_summary"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="ai_clipboard_gemini"
+            app:title="@string/pref_ai_clipboard_gemini"
+            app:summary="@string/pref_ai_clipboard_gemini_desc"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            app:key="volume_panel_timeout"
+            app:title="@string/pref_volume_timeout"
+            app:summary="@string/pref_volume_timeout_desc"
+            app:dialogTitle="@string/pref_volume_timeout"
+            app:dialogMessage="@string/pref_volume_timeout_desc"
+            app:defaultValue=""
+            app:useSimpleSummaryProvider="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="temp_warning_bypass"
+            app:title="@string/pref_temp_warning_bypass"
+            app:summary="@string/pref_temp_warning_bypass_desc"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_skip_hidden_apps_auth"
+            app:title="@string/pref_skip_hidden_apps_auth_title"
+            app:summary="@string/pref_skip_hidden_apps_auth_summary"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            app:key="pref_nothing_icon_pack_apps"
+            app:title="@string/icon_pack_apps_title"
+            app:summary="@string/icon_pack_apps_summary"
+            app:persistent="false"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <!-- 7. Screenshot & Screen recording -->
+    <PreferenceCategory
+        app:key="cat_capture"
+        app:title="@string/cat_capture"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            app:key="pref_disable_flag_secure"
+            app:title="@string/pref_disable_flag_secure"
+            app:summary="@string/pref_disable_flag_secure_desc"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <ListPreference
+            app:key="record_limit"
+            app:title="@string/pref_record_limit"
+            app:dialogTitle="@string/pref_record_limit"
+            app:entries="@array/record_limit_entries"
+            app:entryValues="@array/record_limit_values"
+            app:defaultValue="off"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="screenshot_disable_flash"
+            app:title="@string/pref_screenshot_disable_flash"
+            app:summary="@string/pref_screenshot_disable_flash_desc"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="watermark_force_on"
+            app:title="@string/pref_watermark"
+            app:summary="@string/pref_watermark_desc"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <!-- 8. Fingerprint -->
+    <PreferenceCategory
+        app:key="cat_fingerprint"
         app:title="@string/cat_fingerprint"
         app:iconSpaceReserved="false">
 
@@ -124,115 +465,19 @@
             app:iconSpaceReserved="false" />
     </PreferenceCategory>
 
+    <!-- 9. System -->
     <PreferenceCategory
-        app:title="@string/cat_statusbar"
-        app:iconSpaceReserved="false">
-
-        <SwitchPreferenceCompat
-            app:key="pref_reduce_edge_padding"
-            app:title="@string/pref_reduce_edge_padding_title"
-            app:summary="@string/pref_reduce_edge_padding_summary"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false" />
-
-        <SwitchPreferenceCompat
-            app:key="force_earphone_icon"
-            app:title="@string/pref_force_earphone_icon"
-            app:summary="@string/pref_force_earphone_icon_desc"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false" />
-            
-        <EditTextPreference
-            app:key="pref_max_notif_icons"
-            app:title="@string/pref_max_notif_icons_title"
-            app:summary="@string/pref_max_notif_icons_summary"
-            app:dialogTitle="@string/pref_max_notif_icons_title"
-            app:iconSpaceReserved="false"
-            app:useSimpleSummaryProvider="false" />
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        app:title="@string/cat_features"
-        app:iconSpaceReserved="false">
-
-        <SwitchPreferenceCompat
-            app:key="flag_isSupportSteplessVolume"
-            app:title="@string/pref_stepless_volume"
-            app:summary="@string/pref_stepless_volume_desc"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false" />
-
-        <SwitchPreferenceCompat
-            app:key="flag_isSupportSupperVolume"
-            app:title="@string/pref_super_volume"
-            app:summary="@string/pref_super_volume_desc"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false" />
-
-        <SwitchPreferenceCompat
-            app:key="flag_isSupportPalmTouchSleep"
-            app:title="@string/pref_palm_touch_sleep"
-            app:summary="@string/pref_palm_touch_sleep_desc"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false" />
-
-        <SwitchPreferenceCompat
-            app:key="flag_isSupportFlipToRecord"
-            app:title="@string/pref_flip_to_record"
-            app:summary="@string/pref_flip_to_record_desc"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false" />
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        app:title="@string/cat_navigation"
-        app:iconSpaceReserved="false">
-        <SwitchPreferenceCompat
-            app:key="transparent_nav_bar"
-            app:title="@string/pref_transparent_nav_bar"
-            app:summary="@string/pref_transparent_nav_bar_desc"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false" />
-
-        <SwitchPreferenceCompat
-            app:key="pref_hide_ime_bar"
-            app:title="@string/title_hide_ime_bar"
-            app:summary="@string/summary_hide_ime_bar"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false" />
-
-        <SwitchPreferenceCompat
-            app:key="pref_back_gesture_kill"
-            app:title="@string/pref_back_gesture_kill_title"
-            app:summary="@string/pref_back_gesture_kill_summary"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false" />
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        app:title="@string/cat_ai_misc"
-        app:iconSpaceReserved="false">
-
-        <SwitchPreferenceCompat
-            app:key="ai_clipboard_gemini"
-            app:title="@string/pref_ai_clipboard_gemini"
-            app:summary="@string/pref_ai_clipboard_gemini_desc"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false" />
-
-        <SwitchPreferenceCompat
-            app:key="temp_warning_bypass"
-            app:title="@string/pref_temp_warning_bypass"
-            app:summary="@string/pref_temp_warning_bypass_desc"
-            app:defaultValue="false"
-            app:iconSpaceReserved="false" />
-    </PreferenceCategory>
-
-
-
-    <PreferenceCategory
+        app:key="category_system"
         app:title="@string/category_system"
         app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            app:key="pref_advanced_power_menu"
+            app:title="@string/pref_advanced_power_menu_title"
+            app:summary="@string/pref_advanced_power_menu_summary"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
         <SwitchPreferenceCompat
             app:key="allow_180_rotation"
             app:title="@string/title_allow_180_rotation"
@@ -241,10 +486,57 @@
             app:iconSpaceReserved="false" />
 
         <SwitchPreferenceCompat
-            app:key="pref_advanced_power_menu"
-            app:title="@string/pref_advanced_power_menu_title"
-            app:summary="@string/pref_advanced_power_menu_summary"
+            app:key="pref_power_double_tap_custom_app"
+            app:title="@string/pref_power_double_tap_title"
+            app:summary="@string/pref_power_double_tap_summary"
             app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            app:key="pref_power_double_tap_app"
+            app:title="@string/pref_power_double_tap_app_title"
+            app:summary="@string/pref_power_double_tap_app_summary"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <!-- 10. Battery & Charging -->
+    <PreferenceCategory
+        app:key="cat_battery"
+        app:title="@string/cat_battery"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            app:key="pref_battery_cap_enabled"
+            app:title="@string/pref_battery_cap_title"
+            app:summary="@string/pref_battery_cap_summary"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <com.souleven.nothingos.hooks.BatteryCapSeekBarPreference
+            app:key="pref_battery_cap_level"
+            app:title="@string/pref_battery_cap_level_title"
+            app:summary="@string/pref_battery_cap_level_summary"
+            app:defaultValue="80"
+            app:min="50"
+            android:max="95"
+            app:seekBarIncrement="5"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="false"
+            app:dependency="pref_battery_cap_enabled"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_battery_cap_notify"
+            app:title="@string/pref_battery_cap_notify_title"
+            app:summary="@string/pref_battery_cap_notify_summary"
+            app:defaultValue="true"
+            app:dependency="pref_battery_cap_enabled"
+            app:iconSpaceReserved="false" />
+
+        <com.souleven.nothingos.hooks.ExpandableInfoNotePreference
+            app:key="pref_battery_cap_note"
+            app:title="@string/pref_battery_cap_note_title"
+            app:summary="@string/pref_battery_cap_note_summary"
             app:iconSpaceReserved="false" />
     </PreferenceCategory>
 

@@ -6,6 +6,11 @@
     <string name="status_active_desc">フックが正常に読み込まれました。</string>
     <string name="status_inactive_desc">LSPosedでNothing Tweaksを有効にし、対象アプリを選択してから再起動してください。</string>
 
+    <!-- Settings Integration -->
+    <string name="cat_settings_integration">設定との統合</string>
+    <string name="pref_integrate_settings_title">設定に表示</string>
+    <string name="pref_integrate_settings_summary">システム設定の先頭にNothing Tweaksを表示します。必要に応じてランチャーからアプリアイコンを非表示にできます。</string>
+
     <!-- System -->
     <string name="category_system">システム</string>
     
@@ -14,6 +19,15 @@
     
     <string name="pref_advanced_power_menu_title">高度な電源メニュー</string>
     <string name="pref_advanced_power_menu_summary">電源メニューにリカバリとブートローダーへの再起動オプションを表示します。</string>
+    <string name="pref_power_double_tap_title">電源ボタンの2回押しをリマップ</string>
+    <string name="pref_power_double_tap_summary">デフォルトのカメラの代わりにカスタムアプリを開く</string>
+    <string name="pref_power_double_tap_app_title">2回押しで開くアプリ</string>
+    <string name="pref_power_double_tap_app_summary">タップしてアプリを選択</string>
+    <string name="dialog_select_app">アプリを選択</string>
+    <string name="search_apps">アプリを検索…</string>
+    <string name="no_apps_found">アプリが見つかりません</string>
+    <string name="search_features">機能を検索</string>
+    <string name="no_features_found">一致する機能はありません</string>
 
     <!-- Lockscreen -->
     <string name="cat_lockscreen">ロック画面</string>
@@ -30,6 +44,16 @@
     <string name="title_hide_lockscreen_clock">時計を隠す</string>
     <string name="summary_hide_lockscreen_clock">ロック画面から時計を非表示にします。被写界深度エフェクト壁紙のサードパーティアプリを使用する場合に便利です。</string>
 
+    <string name="pref_lockscreen_charging_info_title">ロック画面の追加充電情報</string>
+    <string name="pref_lockscreen_charging_info_summary">充電中にロック画面にリアルタイムのワット数、電流、電圧、温度を表示します。</string>
+
+    <string name="pref_lockscreen_double_tap_to_sleep_title">ダブルタップでスリープ</string>
+    <string name="pref_lockscreen_double_tap_to_sleep_summary">ロック画面の空いている場所をダブルタップして画面をオフにします。</string>
+
+    <string name="pref_lockscreen_double_tap_to_wake_title">ダブルタップして起動</string>
+    <string name="pref_lockscreen_double_tap_to_wake_summary">画面をダブルタップして端末を起動します。\n\n注意: 端末の設定 → ロック画面 で「タップしてロック画面を表示」を有効にする必要があります。</string>
+
+
     <!-- Navigation -->
     <string name="cat_navigation">ナビゲーション</string>
 
@@ -39,8 +63,8 @@
     <string name="title_hide_ime_bar">キーボードのスペースを隠す</string>
     <string name="summary_hide_ime_bar">入力時にキーボードの下の空白部分を削除し、ナビゲーションハンドルを非表示にします。</string>
 
-    <string name="pref_back_gesture_kill_title">戻るジェスチャーの長押しでアプリを強制終了</string>
-    <string name="pref_back_gesture_kill_summary">戻るスワイプジェスチャーを押し続けて離すと、フォアグラウンドのアプリを強制終了します。</string>
+    <string name="pref_back_gesture_kill_title">戻る長押しでアプリを強制終了</string>
+    <string name="pref_back_gesture_kill_summary">戻るジェスチャーまたは戻るボタンを長押ししてフォアグラウンドのアプリを強制終了します。</string>
 
     <!-- Status bar -->
     <string name="cat_statusbar">ステータスバー</string>
@@ -51,8 +75,14 @@
     <string name="pref_max_notif_icons_title">通知アイコンの制限</string>
     <string name="pref_max_notif_icons_summary">ステータスバーとAODに表示する通知アイコンの最大数。デフォルトのままにする場合は空白にしてください。</string>
 
-    <string name="pref_reduce_edge_padding_title">端の余白を減らす</string>
-    <string name="pref_reduce_edge_padding_summary">ステータスバーの左右の端の空白部分を減らします。</string>
+    <string name="pref_status_bar_padding_title">ステータスバーの端の余白</string>
+    <string name="pref_status_bar_padding_summary">左端にスライドするとデフォルト</string>
+    <string name="status_bar_padding_default">デフォルト</string>
+
+    <string name="pref_status_bar_brightness_title">ステータスバーの明るさスライダー</string>
+    <string name="pref_status_bar_brightness_summary">ステータスバーを左右にスワイプして画面の明るさを調整します。</string>
+    <string name="pref_status_bar_double_tap_to_sleep_title">ダブルタップでスリープ</string>
+    <string name="pref_status_bar_double_tap_to_sleep_summary">ステータスバーをダブルタップして画面をオフにします。</string>
 
     <!-- Status bar clock -->
     <string name="cat_clock">ステータスバーの時計</string>
@@ -66,21 +96,50 @@
     <string name="pref_clock_text">カスタムテキスト</string>
     <string name="pref_clock_text_desc">時間の後に追加するカスタムテキスト。空白の場合は追加されません。最大24文字。</string>
 
-    <!-- Volume -->
-    <string name="cat_volume">音量</string>
+
+        <!-- Network Traffic -->
+    <string name="cat_network_traffic">ネットワーク速度インジケーター</string>
+    <string name="pref_network_traffic_title">ネットワーク速度インジケーター</string>
+    <string name="pref_network_traffic_summary">ステータスバーにリアルタイムのアップロード・ダウンロード速度を表示します</string>
+    <string name="pref_network_traffic_position_title">位置</string>
+    <string name="network_traffic_position_left">時計の横（左側）</string>
+    <string name="network_traffic_position_right">バッテリー・アイコンの横（右側）</string>
+    <string name="pref_network_traffic_mode_title">表示モード</string>
+    <string name="network_traffic_mode_combined">合算速度（例: 1.2 MB/s）</string>
+    <string name="network_traffic_mode_separate">アップロードとダウンロードを分離（例: ▲ 20K ▼ 1.2M）</string>
+    <string name="pref_network_traffic_autohide_title">非アクティブ時に自動非表示</string>
+    <string name="pref_network_traffic_autohide_summary">ネットワークアイドル時にインジケーターを非表示にします（&lt; 1 KB/s）</string>
+    <string name="pref_network_traffic_show_arrows_title">アクティビティ矢印を表示</string>
+    <string name="pref_network_traffic_show_arrows_summary">U/Dラベルの代わりに▲・▼矢印を表示します（分離モードのみ）</string>
+
+    <!-- Battery & Charging -->
+    <string name="cat_battery">バッテリーと充電</string>
+    <string name="pref_battery_cap_title">充電制限</string>
+    <string name="pref_battery_cap_summary">バッテリー寿命を延ばすため、設定した残量に達したら充電を停止します</string>
+    <string name="pref_battery_cap_level_title">充電停止レベル</string>
+    <string name="pref_battery_cap_level_summary">選択した割合で充電を一時停止します</string>
+    <string name="pref_battery_cap_notify_title">充電停止通知</string>
+    <string name="pref_battery_cap_notify_summary">制限値で充電が停止したときに通知を表示します</string>
+    <string name="pref_battery_cap_note_title">なぜ充電を80%に制限するのか？</string>
+    <string name="pref_battery_cap_note_summary">バッテリー研究によると、リチウムイオン電池は高電圧（&gt;80% / 4.2V+）および高温状態に置かれると劣化が著しく加速することが分かっています。充電レベルを制限することで正極への電気化学的ストレスを軽減し、SEI層の成長を遅らせることで、バッテリーの総サイクル寿命を2倍以上に延ばすことができます。</string>
 
     <string name="pref_volume_timeout">音量パネルのタイムアウト</string>
     <string name="pref_volume_timeout_desc">音量パネルが非表示になるまでのミリ秒数。空白の場合はデフォルト (3000ミリ秒) です。</string>
+    <string name="pref_disable_safe_volume_title">安全音量の警告を無効化</string>
+    <string name="pref_disable_safe_volume_summary">大音量時の警告ダイアログと音量制限を恒久的に無効化します。</string>
+    <string name="pref_volume_both_for_torch_title">両方の音量ボタンでフラッシュライト</string>
+    <string name="pref_volume_both_for_torch_summary">画面オフ時に両方の音量ボタンを同時に押してフラッシュライトを切り替えます。</string>
 
     <!-- Screenshots & recording -->
     <string name="cat_capture">スクリーンショットと画面録画</string>
+
+    <string name="pref_disable_flag_secure">どこでもスクリーンショットと画面録画を許可</string>
+    <string name="pref_disable_flag_secure_desc">制限されたアプリやシステム全体で、スクリーンショットの撮影、画面録画、画面キャストを許可します。</string>
 
     <string name="pref_watermark">スクリーンショットにシリアル番号を追加</string>
     <string name="pref_watermark_desc">デフォルトではオフです。オンにすると、すべてのスクリーンショットに「SN:」+デバイスのシリアル番号が描画されます。</string>
 
     <string name="pref_record_limit">画面録画の画質</string>
-    <string name="pref_record_limit_desc">ScreenMediaRecorderの解像度またはフレームレートの制限を強制します。オフの場合、デフォルトの動作は変更されません。</string>
-    
     <string name="record_limit_off">オフ — デフォルトのまま</string>
     <string name="record_limit_720p">720p</string>
     <string name="record_limit_60fps_1080p">1080p / 60fps</string>
@@ -96,7 +155,6 @@
 
     <string name="pref_fp_color">カスタムカラー</string>
     <string name="pref_fp_color_desc">ランダムがオフの場合に使用されます。</string>
-
     <!-- Device Features -->
     <string name="cat_features">デバイス機能</string>
 
@@ -122,4 +180,73 @@
     <string name="pref_temp_warning_bypass_desc">システムの高温警告ポップアップを無効にします。</string>
     
     <string name="restart_txt">再起動</string>
+    <string name="reset_txt">リセット</string>
+
+    <string name="pref_volume_steps">音量ステップをカスタマイズ</string>
+    <string name="pref_volume_steps_desc">メディア、着信音、アラームの音量ボタンステップをカスタマイズします。</string>
+    <string name="pref_volume_steps_enable">カスタム音量ステップを有効にする</string>
+    <string name="pref_volume_steps_media">メディア</string>
+    <string name="pref_volume_steps_ring">着信音</string>
+    <string name="pref_volume_steps_alarm">アラーム</string>
+    <string name="volume_steps_count">%1$d ステップ</string>
+    <string name="volume_steps_default">デフォルト</string>
+    <string name="pref_skip_hidden_apps_auth_title">非表示アプトを直接ロック解除</string>
+    <string name="pref_skip_hidden_apps_auth_summary">指紋やパスコードを要求せずに非表示アプリドロワーを開く</string>
+    <string name="icon_pack_apps_title">非モノクロアイコン</string>
+    <string name="icon_pack_apps_summary">選んだアプリは元のアイコンを維持し、それ以外はモノクロになります。</string>
+    <string name="icon_pack_monochrome_requirement">モノクロアイコンなし</string>
+    <string name="icon_pack_select_all">すべて選択</string>
+    <string name="icon_pack_deselect_all">すべて選択解除</string>
+    <string name="icon_pack_filter_native">不要なものを非表示</string>
+    <string name="icon_pack_preview">モノクロアイコンを表示</string>
+    <string name="icon_pack_preview_off">元のアイコンに戻す</string>
+    <string name="icon_pack_load_error">アプリ一覧を読み込めませんでした</string>
+
+    <string name="pref_hide_statusbar_icons">さらにステータスバーアイコンを非表示</string>
+    <string name="pref_hide_statusbar_icons_desc">リアルタイムで非表示にするステータスバーアイコンを選択します。</string>
+    <string name="hide_icon_clock">時計</string>
+    <string name="hide_icon_silent">サイレントモード</string>
+    <string name="hide_icon_network_type">ネットワーク種別</string>
+    <string name="hide_icon_sim1">SIM 1 インジケーター</string>
+    <string name="hide_icon_sim2">SIM 2 インジケーター</string>
+    <string name="hide_icon_alarm">アラーム</string>
+    <string name="hide_icon_dual_sim">デュアルSIMインジケーター</string>
+    <string name="pref_screenshot_disable_flash">スクリーンショットのフラッシュを無効化</string>
+    <string name="pref_screenshot_disable_flash_desc">スクリーンショット撮影時の白い画面フラッシュを無効にします。</string>
+
+    <!-- Essential key -->
+    <string name="pref_essential_single_title">エッセンシャルキー: 1回押し</string>
+    <string name="pref_essential_double_title">エッセンシャルキー: 2回押し</string>
+    <string name="pref_essential_triple_title">エッセンシャルキー: 3回押し</string>
+    <string name="pref_essential_long_title">エッセンシャルキー: 長押し</string>
+    <string name="pref_essential_app_title">アプリ</string>
+    <string name="pref_essential_app_summary">アプリを選択</string>
+    <string name="essential_action_default">システムのデフォルト</string>
+    <string name="essential_action_none">何もしない</string>
+    <string name="essential_action_flashlight">フラッシュライトの切り替え</string>
+    <string name="essential_action_ringer">サウンドモードの切り替え</string>
+    <string name="essential_action_screenshot">スクリーンショットを撮影</string>
+    <string name="essential_action_app">アプリを開く</string>
+
+    <!-- About & Developer Credits -->
+    <string name="about_category_title">情報とクレジット</string>
+    <string name="about_developer_header">開発者</string>
+    <string name="about_developer_name">Ayush Maurya</string>
+    <string name="about_developer_handle">Revealed SoulEven (@RevealedSoulEven)</string>
+    <string name="about_developer_url">https://github.com/RevealedSoulEven</string>
+    <string name="about_source_title">ソースコード</string>
+    <string name="about_source_summary">GitHubリポジトリ</string>
+    <string name="about_source_url">https://github.com/RevealedSoulEven/NothingTweaks</string>
+    <string name="about_issue_title">問題を報告</string>
+    <string name="about_issue_summary">GitHubでバグ報告を送信</string>
+    <string name="about_issue_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
+    <string name="about_feature_title">機能をリクエスト</string>
+    <string name="about_feature_summary">新しいアイデアや機能の要望を提案</string>
+    <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
+    <string name="about_tagline">Nothing OSのために❤を込めて作成</string>
+    <string name="app_version_line">Nothing Tweaks v%1$s</string>
+    <string name="toast_root_required">ルート権限が許可されていません</string>
+    <string name="toast_browser_unavailable">ブラウザを開けません</string>
+    <string name="toast_settings_scope">設定に統合されました。（LSPosedのスコープで「設定」がオンになっていることを確認してください）</string>
+    <string name="toast_reboot_required">この機能を有効にするには、スマートフォンを再起動してください。</string>
 </resources>

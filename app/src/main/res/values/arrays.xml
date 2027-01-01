@@ -4,6 +4,7 @@
         <item>android</item>
         <item>com.android.systemui</item>
         <item>com.nothing.launcher</item>
+        <item>com.android.settings</item>
         <item>com.google.android.inputmethod.latin</item>
     </string-array>
 
@@ -17,5 +18,43 @@
         <item>off</item>
         <item>720p</item>
         <item>1080p60fps</item>
+    </string-array>
+
+    <string-array name="network_traffic_position_entries">
+        <item>@string/network_traffic_position_left</item>
+        <item>@string/network_traffic_position_right</item>
+    </string-array>
+
+    <string-array name="network_traffic_position_values" translatable="false">
+        <item>left</item>
+        <item>right</item>
+    </string-array>
+
+    <string-array name="network_traffic_mode_entries">
+        <item>@string/network_traffic_mode_combined</item>
+        <item>@string/network_traffic_mode_separate</item>
+    </string-array>
+
+    <string-array name="network_traffic_mode_values" translatable="false">
+        <item>combined</item>
+        <item>separate</item>
+    </string-array>
+
+    <string-array name="essential_action_entries">
+        <item>@string/essential_action_default</item>
+        <item>@string/essential_action_none</item>
+        <item>@string/essential_action_flashlight</item>
+        <item>@string/essential_action_ringer</item>
+        <item>@string/essential_action_screenshot</item>
+        <item>@string/essential_action_app</item>
+    </string-array>
+
+    <string-array name="essential_action_values" translatable="false">
+        <item>default</item>
+        <item>none</item>
+        <item>flashlight</item>
+        <item>ringer</item>
+        <item>screenshot</item>
+        <item>app</item>
     </string-array>
 </resources>

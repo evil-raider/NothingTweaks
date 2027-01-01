@@ -6,6 +6,11 @@
     <string name="status_active_desc">Los hooks se cargaron correctamente.</string>
     <string name="status_inactive_desc">Habilita Nothing Tweaks en LSPosed, selecciona las aplicaciones objetivo y luego reinicia.</string>
 
+    <!-- Settings Integration -->
+    <string name="cat_settings_integration">Integración en Ajustes</string>
+    <string name="pref_integrate_settings_title">Mostrar en Ajustes</string>
+    <string name="pref_integrate_settings_summary">Muestra Nothing Tweaks en la parte superior de Ajustes del sistema. Puedes ocultar el icono de la app en tu lanzador si lo deseas.</string>
+
     <!-- System -->
     <string name="category_system">Sistema</string>
     
@@ -14,6 +19,15 @@
     
     <string name="pref_advanced_power_menu_title">Menú de apagado avanzado</string>
     <string name="pref_advanced_power_menu_summary">Muestra opciones para reiniciar en Recovery y Bootloader en el menú de apagado.</string>
+    <string name="pref_power_double_tap_title">Reasignar doble toque del botón de encendido</string>
+    <string name="pref_power_double_tap_summary">Abrir una aplicación personalizada en lugar de la cámara predeterminada</string>
+    <string name="pref_power_double_tap_app_title">Aplicación de doble toque</string>
+    <string name="pref_power_double_tap_app_summary">Toca para seleccionar una aplicación</string>
+    <string name="dialog_select_app">Seleccionar aplicación</string>
+    <string name="search_apps">Buscar aplicaciones…</string>
+    <string name="no_apps_found">No se encontraron aplicaciones</string>
+    <string name="search_features">Buscar funciones</string>
+    <string name="no_features_found">No hay funciones coincidentes</string>
 
     <!-- Lockscreen -->
     <string name="cat_lockscreen">Pantalla de bloqueo</string>
@@ -30,6 +44,16 @@
     <string name="title_hide_lockscreen_clock">Ocultar reloj</string>
     <string name="summary_hide_lockscreen_clock">Oculta el reloj en la pantalla de bloqueo. Útil al usar aplicaciones de terceros para fondos de pantalla con efecto de profundidad.</string>
 
+    <string name="pref_lockscreen_charging_info_title">Información de carga adicional en pantalla de bloqueo</string>
+    <string name="pref_lockscreen_charging_info_summary">Muestra potencia, corriente, voltaje y temperatura en tiempo real en la pantalla de bloqueo mientras carga.</string>
+
+    <string name="pref_lockscreen_double_tap_to_sleep_title">Doble toque para suspender</string>
+    <string name="pref_lockscreen_double_tap_to_sleep_summary">Toca dos veces un área vacía de la pantalla de bloqueo para apagar la pantalla.</string>
+
+    <string name="pref_lockscreen_double_tap_to_wake_title">Doble toque para activar</string>
+    <string name="pref_lockscreen_double_tap_to_wake_summary">Toca dos veces la pantalla para activar el dispositivo.\n\nNOTA: Debes habilitar «Tocar para mostrar la pantalla de bloqueo» en Ajustes del teléfono → Pantalla de bloqueo.</string>
+
+
     <!-- Navigation -->
     <string name="cat_navigation">Navegación</string>
 
@@ -39,8 +63,8 @@
     <string name="title_hide_ime_bar">Ocultar espacio del teclado</string>
     <string name="summary_hide_ime_bar">Elimina el espacio vacío debajo del teclado y oculta el asa de navegación al escribir</string>
 
-    <string name="pref_back_gesture_kill_title">Deslizar atrás prolongado para forzar cierre</string>
-    <string name="pref_back_gesture_kill_summary">Mantén pulsado el gesto de volver atrás y luego suéltalo para forzar el cierre de la aplicación en primer plano.</string>
+    <string name="pref_back_gesture_kill_title">Mantener Atrás para forzar cierre</string>
+    <string name="pref_back_gesture_kill_summary">Mantén presionado el gesto o botón Atrás para forzar el cierre de la app en primer plano.</string>
 
     <!-- Status bar -->
     <string name="cat_statusbar">Barra de estado</string>
@@ -51,8 +75,14 @@
     <string name="pref_max_notif_icons_title">Límite de iconos de notificación</string>
     <string name="pref_max_notif_icons_summary">Número máximo de iconos de notificación para mostrar en la barra de estado y AOD. Déjalo en blanco para el predeterminado.</string>
 
-    <string name="pref_reduce_edge_padding_title">Reducir margen de los bordes</string>
-    <string name="pref_reduce_edge_padding_summary">Reduce el espacio vacío en los bordes izquierdo y derecho de la barra de estado.</string>
+    <string name="pref_status_bar_padding_title">Margen de los bordes de la barra de estado</string>
+    <string name="pref_status_bar_padding_summary">Desliza totalmente a la izquierda para el valor predeterminado</string>
+    <string name="status_bar_padding_default">Predeterminado</string>
+
+    <string name="pref_status_bar_brightness_title">Control de brillo en barra de estado</string>
+    <string name="pref_status_bar_brightness_summary">Desliza horizontalmente por la barra de estado para ajustar el brillo de la pantalla.</string>
+    <string name="pref_status_bar_double_tap_to_sleep_title">Doble toque para suspender</string>
+    <string name="pref_status_bar_double_tap_to_sleep_summary">Toca dos veces la barra de estado para apagar la pantalla.</string>
 
     <!-- Status bar clock -->
     <string name="cat_clock">Reloj de barra de estado</string>
@@ -66,21 +96,50 @@
     <string name="pref_clock_text">Texto personalizado</string>
     <string name="pref_clock_text_desc">Texto personalizado después de la hora. Déjalo en blanco para ninguno. Máx 24 caracteres.</string>
 
-    <!-- Volume -->
-    <string name="cat_volume">Volumen</string>
+
+        <!-- Network Traffic -->
+    <string name="cat_network_traffic">Indicador de velocidad de red</string>
+    <string name="pref_network_traffic_title">Indicador de velocidad de red</string>
+    <string name="pref_network_traffic_summary">Muestra las velocidades de subida y descarga en tiempo real en la barra de estado</string>
+    <string name="pref_network_traffic_position_title">Posición</string>
+    <string name="network_traffic_position_left">Junto al reloj (Izquierda)</string>
+    <string name="network_traffic_position_right">Junto a la batería e iconos (Derecha)</string>
+    <string name="pref_network_traffic_mode_title">Modo de visualización</string>
+    <string name="network_traffic_mode_combined">Velocidad combinada (ej. 1.2 MB/s)</string>
+    <string name="network_traffic_mode_separate">Subida y descarga separadas (ej. ▲ 20K ▼ 1.2M)</string>
+    <string name="pref_network_traffic_autohide_title">Ocultar automáticamente si está inactivo</string>
+    <string name="pref_network_traffic_autohide_summary">Oculta el indicador cuando la red está inactiva (&lt; 1 KB/s)</string>
+    <string name="pref_network_traffic_show_arrows_title">Mostrar flechas de actividad</string>
+    <string name="pref_network_traffic_show_arrows_summary">Muestra flechas ▲ y ▼ en lugar de etiquetas S/B (solo en modo separado)</string>
+
+    <!-- Battery & Charging -->
+    <string name="cat_battery">Batería y carga</string>
+    <string name="pref_battery_cap_title">Límite de carga</string>
+    <string name="pref_battery_cap_summary">Detener la carga cuando la batería alcance el nivel seleccionado para prolongar su vida útil</string>
+    <string name="pref_battery_cap_level_title">Detener carga en</string>
+    <string name="pref_battery_cap_level_summary">Pausa la carga en el porcentaje seleccionado</string>
+    <string name="pref_battery_cap_notify_title">Notificación de carga pausada</string>
+    <string name="pref_battery_cap_notify_summary">Muestra una notificación cuando la carga se detiene en el límite</string>
+    <string name="pref_battery_cap_note_title">¿Por qué limitar la carga al 80%?</string>
+    <string name="pref_battery_cap_note_summary">Las investigaciones sobre baterías demuestran que la degradación de los iones de litio se acelera notablemente cuando las celdas permanecen a alto voltaje (&gt;80% / 4.2V+) y temperaturas elevadas. Limitar el nivel de carga reduce el estrés electroquímico en el cátodo y ralentiza el crecimiento de la capa SEI, lo que puede más que duplicar la vida útil total de la batería.</string>
 
     <string name="pref_volume_timeout">Tiempo de espera del panel de volumen</string>
     <string name="pref_volume_timeout_desc">Milisegundos antes de que el panel de volumen se oculte. Déjalo en blanco para usar el de fábrica (3000 ms).</string>
+    <string name="pref_disable_safe_volume_title">Desactivar advertencia de volumen seguro</string>
+    <string name="pref_disable_safe_volume_summary">Desactiva permanentemente el aviso de volumen alto y el límite de volumen.</string>
+    <string name="pref_volume_both_for_torch_title">Ambos botones de volumen para linterna</string>
+    <string name="pref_volume_both_for_torch_summary">Presiona ambos botones de volumen juntos con la pantalla apagada para encender o apagar la linterna.</string>
 
     <!-- Screenshots & recording -->
     <string name="cat_capture">Capturas y Grabación de pantalla</string>
+
+    <string name="pref_disable_flag_secure">Permitir capturas y grabación en todas partes</string>
+    <string name="pref_disable_flag_secure_desc">Permite realizar capturas de pantalla, grabación de pantalla y transmitir en aplicaciones restringidas y en todo el sistema.</string>
 
     <string name="pref_watermark">Añadir número de serie a las capturas</string>
     <string name="pref_watermark_desc">Desactivado por defecto. Al activarlo dibuja "SN:" + el número de serie de tu dispositivo en cada captura de pantalla.</string>
 
     <string name="pref_record_limit">Calidad de grabación de pantalla</string>
-    <string name="pref_record_limit_desc">Fuerza un límite de resolución o fotogramas en ScreenMediaRecorder. Apagado mantiene el comportamiento de fábrica.</string>
-    
     <string name="record_limit_off">Apagado — mantener de fábrica</string>
     <string name="record_limit_720p">720p</string>
     <string name="record_limit_60fps_1080p">1080p / 60fps</string>
@@ -96,7 +155,6 @@
 
     <string name="pref_fp_color">Color personalizado</string>
     <string name="pref_fp_color_desc">Se usa cuando el aleatorio está apagado.</string>
-
     <!-- Device Features -->
     <string name="cat_features">Características del dispositivo</string>
 
@@ -122,4 +180,73 @@
     <string name="pref_temp_warning_bypass_desc">Desactiva las ventanas emergentes del sistema sobre temperatura alta.</string>
     
     <string name="restart_txt">Reiniciar</string>
+    <string name="reset_txt">Restablecer</string>
+
+    <string name="pref_volume_steps">Personalizar pasos de volumen</string>
+    <string name="pref_volume_steps_desc">Personaliza los pasos de volumen para multimedia, tono y alarma.</string>
+    <string name="pref_volume_steps_enable">Habilitar pasos de volumen personalizados</string>
+    <string name="pref_volume_steps_media">Multimedia</string>
+    <string name="pref_volume_steps_ring">Tono</string>
+    <string name="pref_volume_steps_alarm">Alarma</string>
+    <string name="volume_steps_count">%1$d pasos</string>
+    <string name="volume_steps_default">Predeterminado</string>
+    <string name="pref_skip_hidden_apps_auth_title">Desbloquear aplicaciones ocultas directamente</string>
+    <string name="pref_skip_hidden_apps_auth_summary">Abrir aplicaciones ocultas sin solicitar huella digital ni contraseña</string>
+    <string name="icon_pack_apps_title">Iconos no monocromáticos</string>
+    <string name="icon_pack_apps_summary">Las apps elegidas conservan su icono original, el resto se vuelve monocromático.</string>
+    <string name="icon_pack_monochrome_requirement">Sin icono monocromático</string>
+    <string name="icon_pack_select_all">Seleccionar todo</string>
+    <string name="icon_pack_deselect_all">Deseleccionar todo</string>
+    <string name="icon_pack_filter_native">Ocultar innecesarias</string>
+    <string name="icon_pack_preview">Ver iconos monocromáticos</string>
+    <string name="icon_pack_preview_off">Volver a los iconos originales</string>
+    <string name="icon_pack_load_error">No se pudo cargar la lista de apps</string>
+
+    <string name="pref_hide_statusbar_icons">Ocultar más iconos de la barra de estado</string>
+    <string name="pref_hide_statusbar_icons_desc">Elige iconos adicionales de la barra de estado para ocultar en tiempo real.</string>
+    <string name="hide_icon_clock">Reloj</string>
+    <string name="hide_icon_silent">Modo silencio</string>
+    <string name="hide_icon_network_type">Tipo de red</string>
+    <string name="hide_icon_sim1">Indicador SIM 1</string>
+    <string name="hide_icon_sim2">Indicador SIM 2</string>
+    <string name="hide_icon_alarm">Alarma</string>
+    <string name="hide_icon_dual_sim">Indicador de doble SIM</string>
+    <string name="pref_screenshot_disable_flash">Desactivar destello de captura</string>
+    <string name="pref_screenshot_disable_flash_desc">Desactiva el destello blanco de la pantalla al hacer una captura de pantalla.</string>
+
+    <!-- Essential key -->
+    <string name="pref_essential_single_title">Botón Essential: Pulsación simple</string>
+    <string name="pref_essential_double_title">Botón Essential: Doble pulsación</string>
+    <string name="pref_essential_triple_title">Botón Essential: Triple pulsación</string>
+    <string name="pref_essential_long_title">Botón Essential: Pulsación prolongada</string>
+    <string name="pref_essential_app_title">Aplicación</string>
+    <string name="pref_essential_app_summary">Seleccionar una aplicación</string>
+    <string name="essential_action_default">Predeterminado del sistema</string>
+    <string name="essential_action_none">No hacer nada</string>
+    <string name="essential_action_flashlight">Alternar linterna</string>
+    <string name="essential_action_ringer">Cambiar modo de sonido</string>
+    <string name="essential_action_screenshot">Hacer captura de pantalla</string>
+    <string name="essential_action_app">Abrir aplicación</string>
+
+    <!-- About & Developer Credits -->
+    <string name="about_category_title">Acerca de y Créditos</string>
+    <string name="about_developer_header">DESARROLLADOR</string>
+    <string name="about_developer_name">Ayush Maurya</string>
+    <string name="about_developer_handle">Revealed SoulEven (@RevealedSoulEven)</string>
+    <string name="about_developer_url">https://github.com/RevealedSoulEven</string>
+    <string name="about_source_title">Código fuente</string>
+    <string name="about_source_summary">Repositorio de GitHub</string>
+    <string name="about_source_url">https://github.com/RevealedSoulEven/NothingTweaks</string>
+    <string name="about_issue_title">Informar de un problema</string>
+    <string name="about_issue_summary">Enviar informe de error en GitHub</string>
+    <string name="about_issue_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
+    <string name="about_feature_title">Sugerir una función</string>
+    <string name="about_feature_summary">Sugerir nuevas ideas o peticiones de funciones</string>
+    <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
+    <string name="about_tagline">Hecho con ❤ para Nothing OS</string>
+    <string name="app_version_line">Nothing Tweaks v%1$s</string>
+    <string name="toast_root_required">Permiso de root no concedido</string>
+    <string name="toast_browser_unavailable">No se puede abrir el navegador</string>
+    <string name="toast_settings_scope">Integrado en Ajustes. (Asegúrate de que \'Ajustes\' esté marcado en el ámbito de LSPosed)</string>
+    <string name="toast_reboot_required">Reinicia tu teléfono para activar esta función.</string>
 </resources>

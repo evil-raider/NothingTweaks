@@ -6,6 +6,11 @@
     <string name="status_active_desc">Хуки успешно загружены.</string>
     <string name="status_inactive_desc">Включите Nothing Tweaks в LSPosed, выберите нужные приложения, затем перезагрузите устройство.</string>
 
+    <!-- Settings Integration -->
+    <string name="cat_settings_integration">Интеграция в Настройки</string>
+    <string name="pref_integrate_settings_title">Показывать в Настройках</string>
+    <string name="pref_integrate_settings_summary">Отображать Nothing Tweaks в верхней части системных настроек. При желании вы можете скрыть значок приложения из лаунчера.</string>
+
     <!-- System -->
     <string name="category_system">Система</string>
     
@@ -14,6 +19,15 @@
     
     <string name="pref_advanced_power_menu_title">Расширенное меню питания</string>
     <string name="pref_advanced_power_menu_summary">Добавить параметры перезагрузки в Recovery и Bootloader в меню питания.</string>
+    <string name="pref_power_double_tap_title">Переназначить двойное нажатие кнопки питания</string>
+    <string name="pref_power_double_tap_summary">Открывать выбранное приложение вместо стандартной камеры</string>
+    <string name="pref_power_double_tap_app_title">Приложение при двойном нажатии</string>
+    <string name="pref_power_double_tap_app_summary">Нажмите, чтобы выбрать приложение</string>
+    <string name="dialog_select_app">Выберите приложение</string>
+    <string name="search_apps">Поиск приложений…</string>
+    <string name="no_apps_found">Приложения не найдены</string>
+    <string name="search_features">Поиск функций</string>
+    <string name="no_features_found">Подходящие функции не найдены</string>
 
     <!-- Lockscreen -->
     <string name="cat_lockscreen">Экран блокировки</string>
@@ -30,6 +44,16 @@
     <string name="title_hide_lockscreen_clock">Скрыть часы</string>
     <string name="summary_hide_lockscreen_clock">Скрыть часы на экране блокировки. Полезно при использовании сторонних приложений для обоев с эффектом глубины.</string>
 
+    <string name="pref_lockscreen_charging_info_title">Дополнительная информация о зарядке на экране блокировки</string>
+    <string name="pref_lockscreen_charging_info_summary">Отображение мощности, тока, напряжения и температуры в реальном времени на экране блокировки во время зарядки.</string>
+
+    <string name="pref_lockscreen_double_tap_to_sleep_title">Двойной тап для сна</string>
+    <string name="pref_lockscreen_double_tap_to_sleep_summary">Дважды коснитесь пустого места на экране блокировки, чтобы выключить экран.</string>
+
+    <string name="pref_lockscreen_double_tap_to_wake_title">Двойное нажатие для включения</string>
+    <string name="pref_lockscreen_double_tap_to_wake_summary">Дважды коснитесь экрана, чтобы разбудить устройство.\n\nПРИМЕЧАНИЕ: Необходимо включить «Коснуться для отображения экрана блокировки» в Настройки телефона → Экран блокировки.</string>
+
+
     <!-- Navigation -->
     <string name="cat_navigation">Навигация</string>
 
@@ -39,8 +63,8 @@
     <string name="title_hide_ime_bar">Скрыть пустое место под клавиатурой</string>
     <string name="summary_hide_ime_bar">Убирает пустое пространство под клавиатурой и скрывает полоску навигации при наборе текста</string>
 
-    <string name="pref_back_gesture_kill_title">Долгий свайп «Назад» для закрытия приложения</string>
-    <string name="pref_back_gesture_kill_summary">Удерживайте свайп «Назад», затем отпустите, чтобы принудительно остановить текущее приложение.</string>
+    <string name="pref_back_gesture_kill_title">Удержание «Назад» для закрытия</string>
+    <string name="pref_back_gesture_kill_summary">Удерживайте жест «Назад» или кнопку «Назад», чтобы принудительно остановить текущее приложение.</string>
 
     <!-- Status bar -->
     <string name="cat_statusbar">Строка состояния</string>
@@ -51,8 +75,14 @@
     <string name="pref_max_notif_icons_title">Лимит значков уведомлений</string>
     <string name="pref_max_notif_icons_summary">Максимальное количество значков уведомлений для отображения в строке состояния и AOD. Оставьте пустым для значения по умолчанию.</string>
 
-    <string name="pref_reduce_edge_padding_title">Уменьшить отступы по краям</string>
-    <string name="pref_reduce_edge_padding_summary">Уменьшает пустое пространство по левому и правому краям строки состояния.</string>
+    <string name="pref_status_bar_padding_title">Отступ по краям строки состояния</string>
+    <string name="pref_status_bar_padding_summary">Сдвиньте до конца влево для значения по умолчанию</string>
+    <string name="status_bar_padding_default">По умолчанию</string>
+
+    <string name="pref_status_bar_brightness_title">Регулятор яркости в строке состояния</string>
+    <string name="pref_status_bar_brightness_summary">Проведите горизонтально по строке состояния для регулировки яркости экрана.</string>
+    <string name="pref_status_bar_double_tap_to_sleep_title">Двойной тап для сна</string>
+    <string name="pref_status_bar_double_tap_to_sleep_summary">Дважды коснитесь панели состояния, чтобы выключить экран.</string>
 
     <!-- Status bar clock -->
     <string name="cat_clock">Часы в строке состояния</string>
@@ -66,21 +96,50 @@
     <string name="pref_clock_text">Пользовательский текст</string>
     <string name="pref_clock_text_desc">Текст, добавляемый после времени. Оставьте пустым, чтобы ничего не добавлять. Максимум 24 символа.</string>
 
-    <!-- Volume -->
-    <string name="cat_volume">Громкость</string>
+
+        <!-- Network Traffic -->
+    <string name="cat_network_traffic">Индикатор скорости сети</string>
+    <string name="pref_network_traffic_title">Индикатор скорости сети</string>
+    <string name="pref_network_traffic_summary">Отображать скорость отдачи и загрузки в реальном времени в строке состояния</string>
+    <string name="pref_network_traffic_position_title">Положение</string>
+    <string name="network_traffic_position_left">Рядом с часами (слева)</string>
+    <string name="network_traffic_position_right">Рядом с батареей и значками (справа)</string>
+    <string name="pref_network_traffic_mode_title">Режим отображения</string>
+    <string name="network_traffic_mode_combined">Общая скорость (напр. 1.2 МБ/с)</string>
+    <string name="network_traffic_mode_separate">Раздельные отдача и загрузка (напр. ▲ 20K ▼ 1.2M)</string>
+    <string name="pref_network_traffic_autohide_title">Автоматически скрывать при неактивности</string>
+    <string name="pref_network_traffic_autohide_summary">Скрывать индикатор при отсутствии сетевой активности (&lt; 1 КБ/с)</string>
+    <string name="pref_network_traffic_show_arrows_title">Показывать стрелки активности</string>
+    <string name="pref_network_traffic_show_arrows_summary">Отображать стрелки ▲ и ▼ вместо букв U/D (только в раздельном режиме)</string>
+
+    <!-- Battery & Charging -->
+    <string name="cat_battery">Батарея и зарядка</string>
+    <string name="pref_battery_cap_title">Лимит зарядки</string>
+    <string name="pref_battery_cap_summary">Останавливать зарядку при достижении заданного уровня для продления срока службы аккумулятора</string>
+    <string name="pref_battery_cap_level_title">Останавливать зарядку на</string>
+    <string name="pref_battery_cap_level_summary">Приостанавливает зарядку на выбранном проценте</string>
+    <string name="pref_battery_cap_notify_title">Уведомление о приостановке зарядки</string>
+    <string name="pref_battery_cap_notify_summary">Показывать уведомление при остановке зарядки на установленном лимите</string>
+    <string name="pref_battery_cap_note_title">Зачем ограничивать зарядку на 80%?</string>
+    <string name="pref_battery_cap_note_summary">Исследования аккумуляторов показывают, что деградация литий-ионных элементов заметно ускоряется при высоком напряжении (&gt;80% / 4.2В+) и повышенной температуре. Ограничение уровня заряда снижает электрохимическую нагрузку на катод и замедляет рост слоя SEI, что может более чем вдвое продлить общий срок службы аккумулятора.</string>
 
     <string name="pref_volume_timeout">Тайм-аут панели громкости</string>
     <string name="pref_volume_timeout_desc">Миллисекунды до скрытия панели громкости. Оставьте пустым для значения по умолчанию (3000 мс).</string>
+    <string name="pref_disable_safe_volume_title">Отключить предупреждение о громкости</string>
+    <string name="pref_disable_safe_volume_summary">Навсегда отключить диалоговое окно предупреждения о высокой громкости и ограничение звука.</string>
+    <string name="pref_volume_both_for_torch_title">Обе кнопки громкости для фонарика</string>
+    <string name="pref_volume_both_for_torch_summary">Нажмите обе кнопки громкости одновременно при выключенном экране для переключения фонарика.</string>
 
     <!-- Screenshots & recording -->
     <string name="cat_capture">Скриншоты и запись экрана</string>
+
+    <string name="pref_disable_flag_secure">Разрешить скриншоты и запись экрана везде</string>
+    <string name="pref_disable_flag_secure_desc">Разрешает создание скриншотов, запись экрана и трансляцию в защищенных приложениях и по всей системе.</string>
 
     <string name="pref_watermark">Добавить серийный номер на скриншоты</string>
     <string name="pref_watermark_desc">По умолчанию отключено. При включении рисует «SN:» + серийный номер вашего устройства на каждом скриншоте.</string>
 
     <string name="pref_record_limit">Качество записи экрана</string>
-    <string name="pref_record_limit_desc">Ограничивает разрешение или частоту кадров в ScreenMediaRecorder. Если отключено, сохраняется стандартное поведение.</string>
-    
     <string name="record_limit_off">Отключено — по умолчанию</string>
     <string name="record_limit_720p">720p</string>
     <string name="record_limit_60fps_1080p">1080p / 60fps</string>
@@ -96,7 +155,6 @@
 
     <string name="pref_fp_color">Пользовательский цвет</string>
     <string name="pref_fp_color_desc">Используется, когда случайный цвет отключен.</string>
-
     <!-- Device Features -->
     <string name="cat_features">Функции устройства</string>
 
@@ -122,4 +180,73 @@
     <string name="pref_temp_warning_bypass_desc">Отключает системные всплывающие уведомления о высокой температуре.</string>
     
     <string name="restart_txt">Перезагрузить</string>
+    <string name="reset_txt">Сброс</string>
+
+    <string name="pref_volume_steps">Настроить шаги громкости</string>
+    <string name="pref_volume_steps_desc">Настройка шагов громкости для медиа, звонка и будильника.</string>
+    <string name="pref_volume_steps_enable">Включить пользовательские шаги громкости</string>
+    <string name="pref_volume_steps_media">Медиа</string>
+    <string name="pref_volume_steps_ring">Звонок</string>
+    <string name="pref_volume_steps_alarm">Будильник</string>
+    <string name="volume_steps_count">%1$d шагов</string>
+    <string name="volume_steps_default">По умолчанию</string>
+    <string name="pref_skip_hidden_apps_auth_title">Разблокировать скрытые приложения напрямую</string>
+    <string name="pref_skip_hidden_apps_auth_summary">Открывать скрытые приложения без запроса отпечатка пальца или пароля</string>
+    <string name="icon_pack_apps_title">Цветные значки</string>
+    <string name="icon_pack_apps_summary">Выбранные приложения сохранят исходный значок, остальные станут монохромными.</string>
+    <string name="icon_pack_monochrome_requirement">Нет монохромного значка</string>
+    <string name="icon_pack_select_all">Выбрать все</string>
+    <string name="icon_pack_deselect_all">Снять выбор</string>
+    <string name="icon_pack_filter_native">Скрыть лишние</string>
+    <string name="icon_pack_preview">Показать монохромные значки</string>
+    <string name="icon_pack_preview_off">Вернуть исходные значки</string>
+    <string name="icon_pack_load_error">Не удалось загрузить список приложений</string>
+
+    <string name="pref_hide_statusbar_icons">Скрыть больше значков строки состояния</string>
+    <string name="pref_hide_statusbar_icons_desc">Выберите дополнительные значки строки состояния для скрытия в реальном времени.</string>
+    <string name="hide_icon_clock">Часы</string>
+    <string name="hide_icon_silent">Беззвучный режим</string>
+    <string name="hide_icon_network_type">Тип сети</string>
+    <string name="hide_icon_sim1">Индикатор SIM 1</string>
+    <string name="hide_icon_sim2">Индикатор SIM 2</string>
+    <string name="hide_icon_alarm">Будильник</string>
+    <string name="hide_icon_dual_sim">Индикатор Dual SIM</string>
+    <string name="pref_screenshot_disable_flash">Отключить вспышку скриншота</string>
+    <string name="pref_screenshot_disable_flash_desc">Отключает белую вспышку экрана при создании снимка экрана.</string>
+
+    <!-- Essential key -->
+    <string name="pref_essential_single_title">Клавиша Essential: Однократное нажатие</string>
+    <string name="pref_essential_double_title">Клавиша Essential: Двойное нажатие</string>
+    <string name="pref_essential_triple_title">Клавиша Essential: Тройное нажатие</string>
+    <string name="pref_essential_long_title">Клавиша Essential: Долгое нажатие</string>
+    <string name="pref_essential_app_title">Приложение</string>
+    <string name="pref_essential_app_summary">Выберите приложение</string>
+    <string name="essential_action_default">По умолчанию</string>
+    <string name="essential_action_none">Ничего не делать</string>
+    <string name="essential_action_flashlight">Переключить фонарик</string>
+    <string name="essential_action_ringer">Переключить режим звука</string>
+    <string name="essential_action_screenshot">Сделать снимок экрана</string>
+    <string name="essential_action_app">Открыть приложение</string>
+
+    <!-- About & Developer Credits -->
+    <string name="about_category_title">О программе и благодарности</string>
+    <string name="about_developer_header">РАЗРАБОТЧИК</string>
+    <string name="about_developer_name">Ayush Maurya</string>
+    <string name="about_developer_handle">Revealed SoulEven (@RevealedSoulEven)</string>
+    <string name="about_developer_url">https://github.com/RevealedSoulEven</string>
+    <string name="about_source_title">Исходный код</string>
+    <string name="about_source_summary">Репозиторий GitHub</string>
+    <string name="about_source_url">https://github.com/RevealedSoulEven/NothingTweaks</string>
+    <string name="about_issue_title">Сообщить об ошибке</string>
+    <string name="about_issue_summary">Отправить отчет об ошибке на GitHub</string>
+    <string name="about_issue_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
+    <string name="about_feature_title">Предложить функцию</string>
+    <string name="about_feature_summary">Предложить новые идеи или функции</string>
+    <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
+    <string name="about_tagline">Сделано с ❤ для Nothing OS</string>
+    <string name="app_version_line">Nothing Tweaks v%1$s</string>
+    <string name="toast_root_required">Разрешение root не предоставлено</string>
+    <string name="toast_browser_unavailable">Не удалось открыть браузер</string>
+    <string name="toast_settings_scope">Интегрировано в Настройки. (Убедитесь, что \'Настройки\' отмечены в области видимости LSPosed)</string>
+    <string name="toast_reboot_required">Перезагрузите телефон, чтобы включить эту функцию.</string>
 </resources>

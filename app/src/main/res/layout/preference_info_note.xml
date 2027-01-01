@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="18dp"
+    android:layout_marginTop="4dp"
+    android:layout_marginEnd="18dp"
+    android:layout_marginBottom="5dp"
+    android:paddingTop="0dp"
+    android:paddingBottom="0dp">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/info_note_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardBackgroundColor="#0CFFFFFF"
+        app:cardCornerRadius="26dp"
+        app:cardElevation="0dp"
+        app:rippleColor="#2CFFFFFF"
+        app:strokeColor="#28FFFFFF"
+        app:strokeWidth="0.5dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="18dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@android:id/title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textAppearance="@style/TextAppearance.Nothing.DetailTitle"
+                    android:textColor="@color/menu_accent_state" />
+
+                <ImageView
+                    android:id="@+id/expand_arrow"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="8dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_expand_more"
+                    android:tint="@color/menu_secondary_state" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@android:id/summary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="2dp"
+                android:textAppearance="@style/TextAppearance.Nothing.DetailSummary"
+                android:textColor="@color/menu_detail_secondary_state"
+                android:visibility="gone" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

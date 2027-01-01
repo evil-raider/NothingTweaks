@@ -6,6 +6,11 @@
     <string name="status_active_desc">Hooks 已成功加载。</string>
     <string name="status_inactive_desc">请在 LSPosed 中启用 Nothing Tweaks，勾选作用域应用，然后重启设备。</string>
 
+    <!-- Settings Integration -->
+    <string name="cat_settings_integration">设置集成</string>
+    <string name="pref_integrate_settings_title">在系统设置中显示</string>
+    <string name="pref_integrate_settings_summary">在系统设置顶部显示 Nothing Tweaks。如果需要，您可以自行在启动器中隐藏应用图标。</string>
+
     <!-- System -->
     <string name="category_system">系统</string>
     
@@ -14,6 +19,15 @@
     
     <string name="pref_advanced_power_menu_title">高级电源菜单</string>
     <string name="pref_advanced_power_menu_summary">在电源菜单中显示重启至 Recovery 和 Bootloader 的选项。</string>
+    <string name="pref_power_double_tap_title">重映射双击电源键</string>
+    <string name="pref_power_double_tap_summary">双击打开自定义应用而非默认相机</string>
+    <string name="pref_power_double_tap_app_title">双击打开的应用</string>
+    <string name="pref_power_double_tap_app_summary">点击选择应用</string>
+    <string name="dialog_select_app">选择应用</string>
+    <string name="search_apps">搜索应用…</string>
+    <string name="no_apps_found">未找到应用</string>
+    <string name="search_features">搜索功能</string>
+    <string name="no_features_found">没有匹配的功能</string>
 
     <!-- Lockscreen -->
     <string name="cat_lockscreen">锁屏</string>
@@ -30,17 +44,27 @@
     <string name="title_hide_lockscreen_clock">隐藏时钟</string>
     <string name="summary_hide_lockscreen_clock">从锁屏界面隐藏时钟。在使用第三方景深壁纸应用时非常有用。</string>
 
+    <string name="pref_lockscreen_charging_info_title">锁屏额外充电信息</string>
+    <string name="pref_lockscreen_charging_info_summary">在锁屏充电时实时显示充电功率、电流、电压和电池温度。</string>
+
+    <string name="pref_lockscreen_double_tap_to_sleep_title">双击锁屏</string>
+    <string name="pref_lockscreen_double_tap_to_sleep_summary">双击锁屏空白区域关闭屏幕。</string>
+
+    <string name="pref_lockscreen_double_tap_to_wake_title">双击亮屏</string>
+    <string name="pref_lockscreen_double_tap_to_wake_summary">双击屏幕唤醒设备。\n\n注意：您必须在系统设置 → 锁屏中开启“轻触显示锁屏”。</string>
+
+
     <!-- Navigation -->
     <string name="cat_navigation">导航栏</string>
 
-    <string name="pref_transparent_nav_bar">隐藏导航条（兼容画圈搜索）</string>
-    <string name="pref_transparent_nav_bar_desc">使导航条（小白条）隐形，但完全保留手势和“画圈搜索”功能。\n\n注意：您必须先在系统设置中启用导航条，并确保已开启“画圈搜索”，然后再开启此选项以隐藏导航条！</string>
+    <string name="pref_transparent_nav_bar">隐藏导航条（兼容圈定即搜）</string>
+    <string name="pref_transparent_nav_bar_desc">使导航条（小白条）隐形，但完全保留手势和“圈定即搜”功能。\n\n注意：您必须先在系统设置中启用导航条，并确保已开启“圈定即搜”，然后再开启此选项以隐藏导航条！</string>
 
     <string name="title_hide_ime_bar">隐藏键盘底部空白</string>
-    <string name="summary_hide_ime_bar">打字时移除键盘底部的空白区域并隐藏导航指示条。</string>
+    <string name="summary_hide_ime_bar">打字时移除键盘底部的空白区域并隐藏导航条。</string>
 
-    <string name="pref_back_gesture_kill_title">长按返回手势强行停止应用</string>
-    <string name="pref_back_gesture_kill_summary">按住返回侧滑手势然后松开，强制停止前台应用。</string>
+    <string name="pref_back_gesture_kill_title">长按返回强行停止应用</string>
+    <string name="pref_back_gesture_kill_summary">长按返回手势或返回键以强制停止前台应用。</string>
 
     <!-- Status bar -->
     <string name="cat_statusbar">状态栏</string>
@@ -51,8 +75,14 @@
     <string name="pref_max_notif_icons_title">通知图标数量限制</string>
     <string name="pref_max_notif_icons_summary">在状态栏和息屏显示(AOD)上显示的最大通知图标数量。留空则使用默认值。</string>
 
-    <string name="pref_reduce_edge_padding_title">减小边缘边距</string>
-    <string name="pref_reduce_edge_padding_summary">减小状态栏左右两端的空白区域。</string>
+    <string name="pref_status_bar_padding_title">状态栏边缘边距</string>
+    <string name="pref_status_bar_padding_summary">完全向左滑动以设为默认</string>
+    <string name="status_bar_padding_default">默认</string>
+
+    <string name="pref_status_bar_brightness_title">状态栏亮度滑动调节</string>
+    <string name="pref_status_bar_brightness_summary">在状态栏上水平滑动以调节屏幕亮度。</string>
+    <string name="pref_status_bar_double_tap_to_sleep_title">双击锁屏</string>
+    <string name="pref_status_bar_double_tap_to_sleep_summary">双击状态栏关闭屏幕。</string>
 
     <!-- Status bar clock -->
     <string name="cat_clock">状态栏时钟</string>
@@ -66,21 +96,50 @@
     <string name="pref_clock_text">自定义文本</string>
     <string name="pref_clock_text_desc">在时间后附加的自定义文本。留空则不显示。最多 24 个字符。</string>
 
-    <!-- Volume -->
-    <string name="cat_volume">音量</string>
+
+        <!-- Network Traffic -->
+    <string name="cat_network_traffic">网速指示器</string>
+    <string name="pref_network_traffic_title">网速指示器</string>
+    <string name="pref_network_traffic_summary">在状态栏显示实时上传和下载网速</string>
+    <string name="pref_network_traffic_position_title">位置</string>
+    <string name="network_traffic_position_left">时钟旁边（左侧）</string>
+    <string name="network_traffic_position_right">电池与图标旁边（右侧）</string>
+    <string name="pref_network_traffic_mode_title">显示模式</string>
+    <string name="network_traffic_mode_combined">合并速度（例如 1.2 MB/s）</string>
+    <string name="network_traffic_mode_separate">分离上传与下载（例如 ▲ 20K ▼ 1.2M）</string>
+    <string name="pref_network_traffic_autohide_title">无活动时自动隐藏</string>
+    <string name="pref_network_traffic_autohide_summary">网络闲置时隐藏指示器（&lt; 1 KB/s）</string>
+    <string name="pref_network_traffic_show_arrows_title">显示活动箭头</string>
+    <string name="pref_network_traffic_show_arrows_summary">显示 ▲ 和 ▼ 箭头而不是 U/D 标识（仅限分离模式）</string>
+
+    <!-- Battery & Charging -->
+    <string name="cat_battery">电池与充电</string>
+    <string name="pref_battery_cap_title">充电上限</string>
+    <string name="pref_battery_cap_summary">达到设定电量时停止充电以延长电池寿命</string>
+    <string name="pref_battery_cap_level_title">停止充电于</string>
+    <string name="pref_battery_cap_level_summary">在选定的百分比暂停充电</string>
+    <string name="pref_battery_cap_notify_title">充电暂停通知</string>
+    <string name="pref_battery_cap_notify_summary">达到限制停止充电时显示通知</string>
+    <string name="pref_battery_cap_note_title">为什么将充电限制在 80%？</string>
+    <string name="pref_battery_cap_note_summary">电池研究表明，当电芯处于高电压（&gt;80% / 4.2V+）和高温状态下时，锂离子电池的老化会显著加速。限制充电上限可减轻正极的电化学应力并延缓 SEI 膜的增厚，从而使电池的整体循环寿命延长一倍以上。</string>
 
     <string name="pref_volume_timeout">音量面板显示时长</string>
     <string name="pref_volume_timeout_desc">音量面板隐藏前的等待时间（毫秒）。留空则使用默认值 (3000 ms)。</string>
+    <string name="pref_disable_safe_volume_title">禁用安全音量警告</string>
+    <string name="pref_disable_safe_volume_summary">永久禁用高音量警告弹窗和音量限制。</string>
+    <string name="pref_volume_both_for_torch_title">双音量键开关手电筒</string>
+    <string name="pref_volume_both_for_torch_summary">屏幕熄灭时同时按下两个音量键以开关手电筒。</string>
 
     <!-- Screenshots & recording -->
     <string name="cat_capture">截图与录屏</string>
+
+    <string name="pref_disable_flag_secure">允许在任何地方截图和录屏</string>
+    <string name="pref_disable_flag_secure_desc">允许在受限应用和整个系统中截屏、录屏和投屏。</string>
 
     <string name="pref_watermark">截屏添加序列号</string>
     <string name="pref_watermark_desc">默认关闭。开启后，会在每张截屏上绘制 "SN:" + 您的设备序列号。</string>
 
     <string name="pref_record_limit">录屏质量</string>
-    <string name="pref_record_limit_desc">强制限制 ScreenMediaRecorder 的分辨率或帧率。关闭则保持系统默认行为。</string>
-    
     <string name="record_limit_off">关闭 — 保持默认</string>
     <string name="record_limit_720p">720p</string>
     <string name="record_limit_60fps_1080p">1080p / 60fps</string>
@@ -96,7 +155,6 @@
 
     <string name="pref_fp_color">自定义颜色</string>
     <string name="pref_fp_color_desc">当随机变色关闭时使用的固定颜色。</string>
-
     <!-- Device Features -->
     <string name="cat_features">设备功能</string>
 
@@ -122,4 +180,73 @@
     <string name="pref_temp_warning_bypass_desc">禁用系统的高温警告弹窗。</string>
     
     <string name="restart_txt">重启系统</string>
+    <string name="reset_txt">重置</string>
+
+    <string name="pref_volume_steps">自定义音量步进</string>
+    <string name="pref_volume_steps_desc">自定义媒体、铃声和闹钟的音量按键步进。</string>
+    <string name="pref_volume_steps_enable">启用自定义音量步进</string>
+    <string name="pref_volume_steps_media">媒体</string>
+    <string name="pref_volume_steps_ring">铃声</string>
+    <string name="pref_volume_steps_alarm">闹钟</string>
+    <string name="volume_steps_count">%1$d 步</string>
+    <string name="volume_steps_default">默认</string>
+    <string name="pref_skip_hidden_apps_auth_title">直接解锁隐藏应用</string>
+    <string name="pref_skip_hidden_apps_auth_summary">无需指纹或密码即可打开隐藏应用抽屉</string>
+    <string name="icon_pack_apps_title">非单色图标</string>
+    <string name="icon_pack_apps_summary">选中的应用保留原始图标，其余应用使用单色图标。</string>
+    <string name="icon_pack_monochrome_requirement">无单色图标</string>
+    <string name="icon_pack_select_all">全选</string>
+    <string name="icon_pack_deselect_all">取消全选</string>
+    <string name="icon_pack_filter_native">隐藏多余项</string>
+    <string name="icon_pack_preview">预览单色图标</string>
+    <string name="icon_pack_preview_off">恢复原始图标</string>
+    <string name="icon_pack_load_error">无法加载应用列表</string>
+
+    <string name="pref_hide_statusbar_icons">隐藏更多状态栏图标</string>
+    <string name="pref_hide_statusbar_icons_desc">实时选择要隐藏的额外状态栏图标。</string>
+    <string name="hide_icon_clock">时钟</string>
+    <string name="hide_icon_silent">静音模式</string>
+    <string name="hide_icon_network_type">网络类型</string>
+    <string name="hide_icon_sim1">SIM 1 指示器</string>
+    <string name="hide_icon_sim2">SIM 2 指示器</string>
+    <string name="hide_icon_alarm">闹钟</string>
+    <string name="hide_icon_dual_sim">双卡指示器</string>
+    <string name="pref_screenshot_disable_flash">禁用截图闪屏</string>
+    <string name="pref_screenshot_disable_flash_desc">截取屏幕截图时禁用白色闪屏动画。</string>
+
+    <!-- Essential key -->
+    <string name="pref_essential_single_title">Essential 键：单按</string>
+    <string name="pref_essential_double_title">Essential 键：双按</string>
+    <string name="pref_essential_triple_title">Essential 键：三按</string>
+    <string name="pref_essential_long_title">Essential 键：长按</string>
+    <string name="pref_essential_app_title">应用</string>
+    <string name="pref_essential_app_summary">选择一个应用</string>
+    <string name="essential_action_default">系统默认</string>
+    <string name="essential_action_none">无操作</string>
+    <string name="essential_action_flashlight">开关手电筒</string>
+    <string name="essential_action_ringer">切换声音模式</string>
+    <string name="essential_action_screenshot">截取屏幕</string>
+    <string name="essential_action_app">打开应用</string>
+
+    <!-- About & Developer Credits -->
+    <string name="about_category_title">关于与鸣谢</string>
+    <string name="about_developer_header">开发者</string>
+    <string name="about_developer_name">Ayush Maurya</string>
+    <string name="about_developer_handle">Revealed SoulEven (@RevealedSoulEven)</string>
+    <string name="about_developer_url">https://github.com/RevealedSoulEven</string>
+    <string name="about_source_title">源代码</string>
+    <string name="about_source_summary">GitHub 仓库</string>
+    <string name="about_source_url">https://github.com/RevealedSoulEven/NothingTweaks</string>
+    <string name="about_issue_title">反馈问题</string>
+    <string name="about_issue_summary">在 GitHub 上提交错误报告</string>
+    <string name="about_issue_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
+    <string name="about_feature_title">请求功能</string>
+    <string name="about_feature_summary">提出新想法或功能需求</string>
+    <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
+    <string name="about_tagline">为 Nothing OS 倾心❤打造</string>
+    <string name="app_version_line">Nothing Tweaks v%1$s</string>
+    <string name="toast_root_required">未授予 Root 权限</string>
+    <string name="toast_browser_unavailable">无法打开浏览器</string>
+    <string name="toast_settings_scope">已集成到设置中。（请确保在 LSPosed 作用域中勾选“设置”）</string>
+    <string name="toast_reboot_required">请重启手机以启用此功能。</string>
 </resources>

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="12dp">
+
+        <TextView
+            android:id="@+id/dialog_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="@string/pref_volume_steps_desc"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="@color/menu_detail_secondary" />
+
+        <!-- Master Switch Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/pref_volume_steps_enable"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="@color/menu_ink" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_enabled"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:thumbTint="@color/switch_thumb_tint"
+                app:trackDecorationTint="@color/switch_track_decoration_tint"
+                app:trackTint="@color/switch_track_tint" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/sliders_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Media Volume -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/pref_volume_steps_media"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="@color/menu_ink" />
+
+                <TextView
+                    android:id="@+id/text_media_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Nothing.MainMono"
+                    android:textColor="@color/menu_accent" />
+            </LinearLayout>
+
+            <SeekBar
+                android:id="@+id/seekbar_media"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:min="4"
+                android:max="32"
+                android:progressBackgroundTint="#26FFFFFF"
+                android:progressTint="@color/menu_accent"
+                android:splitTrack="false"
+                android:thumbTint="@color/menu_ink"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Ring Volume -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/pref_volume_steps_ring"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="@color/menu_ink" />
+
+                <TextView
+                    android:id="@+id/text_ring_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Nothing.MainMono"
+                    android:textColor="@color/menu_accent" />
+            </LinearLayout>
+
+            <SeekBar
+                android:id="@+id/seekbar_ring"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:min="4"
+                android:max="32"
+                android:progressBackgroundTint="#26FFFFFF"
+                android:progressTint="@color/menu_accent"
+                android:splitTrack="false"
+                android:thumbTint="@color/menu_ink"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Alarm Volume -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/pref_volume_steps_alarm"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="@color/menu_ink" />
+
+                <TextView
+                    android:id="@+id/text_alarm_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Nothing.MainMono"
+                    android:textColor="@color/menu_accent" />
+            </LinearLayout>
+
+            <SeekBar
+                android:id="@+id/seekbar_alarm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:min="4"
+                android:max="32"
+                android:progressBackgroundTint="#26FFFFFF"
+                android:progressTint="@color/menu_accent"
+                android:splitTrack="false"
+                android:thumbTint="@color/menu_ink"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

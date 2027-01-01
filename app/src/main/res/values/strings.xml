@@ -6,6 +6,11 @@
     <string name="status_active_desc">Hooks are loaded successfully.</string>
     <string name="status_inactive_desc">Enable Nothing Tweaks in LSPosed, select the apps in scope, then reboot.</string>
 
+    <!-- Settings Integration -->
+    <string name="cat_settings_integration">Settings Integration</string>
+    <string name="pref_integrate_settings_title">Show in Settings</string>
+    <string name="pref_integrate_settings_summary">Display Nothing Tweaks at the top of System Settings. You can hide the app icon from your launcher yourself if desired.</string>
+
     <!-- System -->
     <string name="category_system">System</string>
     
@@ -14,6 +19,15 @@
     
     <string name="pref_advanced_power_menu_title">Advanced Power Menu</string>
     <string name="pref_advanced_power_menu_summary">Show options to reboot into Recovery and Bootloader in the power menu.</string>
+    <string name="pref_power_double_tap_title">Remap power button double tap</string>
+    <string name="pref_power_double_tap_summary">Open a custom app instead of the default camera.</string>
+    <string name="pref_power_double_tap_app_title">Double tap application</string>
+    <string name="pref_power_double_tap_app_summary">Tap to select an application</string>
+    <string name="dialog_select_app">Select Application</string>
+    <string name="search_apps">Search apps…</string>
+    <string name="no_apps_found">No apps found</string>
+    <string name="search_features">Search features</string>
+    <string name="no_features_found">No matching features</string>
 
     <!-- Lockscreen -->
     <string name="cat_lockscreen">Lockscreen</string>
@@ -30,6 +44,16 @@
     <string name="title_hide_lockscreen_clock">Hide Clock</string>
     <string name="summary_hide_lockscreen_clock">Hide the clock from the lockscreen. Useful while using third-party apps for depth effect wallpapers.</string>
 
+    <string name="pref_lockscreen_charging_info_title">Additional lockscreen charging info</string>
+    <string name="pref_lockscreen_charging_info_summary">Display real-time wattage, current, voltage, and temperature while charging on the lockscreen.</string>
+
+    <string name="pref_lockscreen_double_tap_to_sleep_title">Double tap to sleep</string>
+    <string name="pref_lockscreen_double_tap_to_sleep_summary">Double tap an empty area on the lockscreen to turn off the screen.</string>
+
+    <string name="pref_lockscreen_double_tap_to_wake_title">Double tap to wake</string>
+    <string name="pref_lockscreen_double_tap_to_wake_summary">Double tap the screen to wake the device.\n\nNOTE: You must enable \"Tap to show lock screen\" in phone Settings → Lock screen for this to work.</string>
+
+
     <!-- Navigation -->
     <string name="cat_navigation">Navigation</string>
 
@@ -37,10 +61,10 @@
     <string name="pref_transparent_nav_bar_desc">Makes the gesture pill invisible but keeps it fully functional for gestures and Circle to Search.\n\nNOTE: You MUST enable the navigation bar in your system settings first, and also ensure Circle to Search is enabled in your system settings, then turn this on to hide the pill!</string>
 
     <string name="title_hide_ime_bar">Hide Keyboard Space</string>
-    <string name="summary_hide_ime_bar">Removes empty space under the keyboard and hides the navigation handle while typing</string>
+    <string name="summary_hide_ime_bar">Removes empty space under the keyboard and hides the navigation handle while typing.</string>
 
-    <string name="pref_back_gesture_kill_title">Long Swipe Back to Kill App</string>
-    <string name="pref_back_gesture_kill_summary">Hold the back swipe gesture then release to force-stop the foreground app.</string>
+    <string name="pref_back_gesture_kill_title">Back Gesture Hold to Kill App</string>
+    <string name="pref_back_gesture_kill_summary">Hold the back gesture or back button to force close the foreground app.</string>
 
     <!-- Status bar -->
     <string name="cat_statusbar">Status bar</string>
@@ -51,8 +75,14 @@
     <string name="pref_max_notif_icons_title">Notification Icon Limit</string>
     <string name="pref_max_notif_icons_summary">Maximum number of notification icons to show in the status bar and AOD. Leave blank for default.</string>
 
-    <string name="pref_reduce_edge_padding_title">Reduce Edge Padding</string>
-    <string name="pref_reduce_edge_padding_summary">Reduces the empty space at the left and right edges of the status bar.</string>
+    <string name="pref_status_bar_padding_title">Status bar edge padding</string>
+    <string name="pref_status_bar_padding_summary">Slide complete left for default</string>
+    <string name="status_bar_padding_default">Default</string>
+
+    <string name="pref_status_bar_brightness_title">Status Bar Brightness Slider</string>
+    <string name="pref_status_bar_brightness_summary">Slide horizontally across the status bar to adjust screen brightness.</string>
+    <string name="pref_status_bar_double_tap_to_sleep_title">Double tap to sleep</string>
+    <string name="pref_status_bar_double_tap_to_sleep_summary">Double tap the status bar to turn off the screen.</string>
 
     <!-- Status bar clock -->
     <string name="cat_clock">Status bar clock</string>
@@ -66,21 +96,49 @@
     <string name="pref_clock_text">Custom text</string>
     <string name="pref_clock_text_desc">Appended custom text after the time. Leave blank for none. Max 24 chars.</string>
 
-    <!-- Volume -->
-    <string name="cat_volume">Volume</string>
+    <!-- Network Traffic -->
+    <string name="cat_network_traffic">Network Speed Indicator</string>
+    <string name="pref_network_traffic_title">Network speed indicator</string>
+    <string name="pref_network_traffic_summary">Display real-time upload and download speeds in the status bar.</string>
+    <string name="pref_network_traffic_position_title">Position</string>
+    <string name="network_traffic_position_left">Next to Clock (Left)</string>
+    <string name="network_traffic_position_right">Next to Battery &amp; Icons (Right)</string>
+    <string name="pref_network_traffic_mode_title">Display mode</string>
+    <string name="network_traffic_mode_combined">Combined speed (e.g. 1.2 MB/s)</string>
+    <string name="network_traffic_mode_separate">Separate upload &amp; download (e.g. ▲ 20K ▼ 1.2M)</string>
+    <string name="pref_network_traffic_autohide_title">Auto-hide when inactive</string>
+    <string name="pref_network_traffic_autohide_summary">Hide the indicator when network is idle (&lt; 1 KB/s)</string>
+    <string name="pref_network_traffic_show_arrows_title">Show activity arrows</string>
+    <string name="pref_network_traffic_show_arrows_summary">Display ▲ and ▼ arrows instead of U/D labels (Separate mode only)</string>
+
+    <!-- Battery & Charging -->
+    <string name="cat_battery">Battery &amp; Charging</string>
+    <string name="pref_battery_cap_title">Charging limit</string>
+    <string name="pref_battery_cap_summary">Stop charging when battery reaches a set level to prolong battery lifespan.</string>
+    <string name="pref_battery_cap_level_title">Stop charging at</string>
+    <string name="pref_battery_cap_level_summary">Pauses charging at the selected percentage.</string>
+    <string name="pref_battery_cap_notify_title">Charging paused notification</string>
+    <string name="pref_battery_cap_notify_summary">Show a notification when charging is stopped at the limit.</string>
+    <string name="pref_battery_cap_note_title">Why cap charging at 80%?</string>
+    <string name="pref_battery_cap_note_summary">Battery research shows lithium-ion degradation accelerates significantly when cells sit at high voltage (&gt;80% / 4.2V+) and elevated temperatures. Capping the charge level relieves electrochemical stress on the cathode and slows SEI layer growth, which can more than double your battery\'s overall cycle lifespan.</string>
 
     <string name="pref_volume_timeout">Volume panel timeout</string>
     <string name="pref_volume_timeout_desc">Milliseconds before the volume panel hides. Leave blank for stock (3000 ms).</string>
+    <string name="pref_disable_safe_volume_title">Disable safe volume warning</string>
+    <string name="pref_disable_safe_volume_summary">Permanently disable the high volume warning dialog and volume limit.</string>
+    <string name="pref_volume_both_for_torch_title">Both volume keys for torch</string>
+    <string name="pref_volume_both_for_torch_summary">Press both volume buttons together when the screen is off to toggle the flashlight.</string>
 
     <!-- Screenshots & recording -->
     <string name="cat_capture">Screenshots &amp; Screen recording</string>
+
+    <string name="pref_disable_flag_secure">Allow screenshots &amp; recording everywhere</string>
+    <string name="pref_disable_flag_secure_desc">Allows taking screenshots, screen recording, and casting in restricted apps and throughout the system.</string>
 
     <string name="pref_watermark">Add serial number to screenshots</string>
     <string name="pref_watermark_desc">Off by default. Turning it on draws "SN:" + your device serial onto every screenshot.</string>
 
     <string name="pref_record_limit">Screen Recorder Quality</string>
-    <string name="pref_record_limit_desc">Forces a resolution or frame-rate clamp in ScreenMediaRecorder. Off leaves stock behaviour untouched.</string>
-    
     <string name="record_limit_off">Off — leave stock</string>
     <string name="record_limit_720p">720p</string>
     <string name="record_limit_60fps_1080p">1080p / 60fps</string>
@@ -95,8 +153,7 @@
     <string name="pref_fp_random_desc">A fresh colour each time you touch the sensor. Turn this off to choose your own colour below.</string>
 
     <string name="pref_fp_color">Custom colour</string>
-    <string name="pref_fp_color_desc">Used when random is off.</string>
-
+    <string name="pref_fp_color_desc">Used when random colour is off.</string>
     <!-- Device Features -->
     <string name="cat_features">Device Features</string>
 
@@ -122,5 +179,74 @@
     <string name="pref_temp_warning_bypass_desc">Disables the high-temperature warning popups from the system.</string>
     
     <string name="restart_txt">Restart</string>
+    <string name="reset_txt">Reset</string>
 
+    <string name="pref_volume_steps">Customise Volume Steps</string>
+    <string name="pref_volume_steps_desc">Customize volume button steps for media, ring, and alarm.</string>
+    <string name="pref_volume_steps_enable">Enable custom volume steps</string>
+    <string name="pref_volume_steps_media">Media</string>
+    <string name="pref_volume_steps_ring">Ring</string>
+    <string name="pref_volume_steps_alarm">Alarm</string>
+    <string name="volume_steps_count">%1$d steps</string>
+    <string name="volume_steps_default">Default</string>
+
+    <string name="pref_skip_hidden_apps_auth_title">Unlock hidden apps directly</string>
+    <string name="pref_skip_hidden_apps_auth_summary">Open hidden apps drawer without asking for biometrics.</string>
+    <string name="icon_pack_apps_title">Non-monochrome icons</string>
+    <string name="icon_pack_apps_summary">Keep the original icon for the apps you pick. Everything else goes monochrome.</string>
+    <string name="icon_pack_monochrome_requirement">No monochrome icon</string>
+    <string name="icon_pack_select_all">Select all</string>
+    <string name="icon_pack_deselect_all">Deselect all</string>
+    <string name="icon_pack_filter_native">Hide unnecessary</string>
+    <string name="icon_pack_preview">Preview monochrome icons</string>
+    <string name="icon_pack_preview_off">Back to original icons</string>
+    <string name="icon_pack_load_error">Could not load the app list</string>
+
+    <string name="pref_hide_statusbar_icons">Hide more status bar icons</string>
+    <string name="pref_hide_statusbar_icons_desc">Choose additional status bar icons to hide in real time.</string>
+    <string name="hide_icon_clock">Clock</string>
+    <string name="hide_icon_silent">Silent mode</string>
+    <string name="hide_icon_network_type">Network type</string>
+    <string name="hide_icon_sim1">SIM 1 indicator</string>
+    <string name="hide_icon_sim2">SIM 2 indicator</string>
+    <string name="hide_icon_dual_sim">Dual SIM indicator</string>
+    <string name="hide_icon_alarm">Alarm</string>
+    <string name="pref_screenshot_disable_flash">Disable screenshot flash</string>
+    <string name="pref_screenshot_disable_flash_desc">Disable the white screen flash when taking a screenshot.</string>
+
+    <!-- Essential key -->
+    <string name="pref_essential_single_title">Essential key: Single press</string>
+    <string name="pref_essential_double_title">Essential key: Double press</string>
+    <string name="pref_essential_triple_title">Essential key: Triple press</string>
+    <string name="pref_essential_long_title">Essential key: Long press</string>
+    <string name="pref_essential_app_title">App</string>
+    <string name="pref_essential_app_summary">Select an app</string>
+    <string name="essential_action_default">System default</string>
+    <string name="essential_action_none">Do nothing</string>
+    <string name="essential_action_flashlight">Toggle flashlight</string>
+    <string name="essential_action_ringer">Cycle sound mode</string>
+    <string name="essential_action_screenshot">Take screenshot</string>
+    <string name="essential_action_app">Open app</string>
+
+    <!-- About & Developer Credits -->
+    <string name="about_category_title">About &amp; Credits</string>
+    <string name="about_developer_header">DEVELOPER</string>
+    <string name="about_developer_name">Ayush Maurya</string>
+    <string name="about_developer_handle">Revealed SoulEven (@RevealedSoulEven)</string>
+    <string name="about_developer_url">https://github.com/RevealedSoulEven</string>
+    <string name="about_source_title">Source Code</string>
+    <string name="about_source_summary">GitHub repository</string>
+    <string name="about_source_url">https://github.com/RevealedSoulEven/NothingTweaks</string>
+    <string name="about_issue_title">Report an Issue</string>
+    <string name="about_issue_summary">Submit a bug report on GitHub</string>
+    <string name="about_issue_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
+    <string name="about_feature_title">Request a Feature</string>
+    <string name="about_feature_summary">Suggest new ideas or feature requests</string>
+    <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
+    <string name="about_tagline">Made with ❤ for Nothing OS</string>
+    <string name="app_version_line">Nothing Tweaks v%1$s</string>
+    <string name="toast_root_required">Root permission not granted</string>
+    <string name="toast_browser_unavailable">Unable to open browser</string>
+    <string name="toast_settings_scope">Integrated into Settings. (Make sure \'Settings\' is checked in LSPosed scope)</string>
+    <string name="toast_reboot_required">Please reboot your phone to enable this feature.</string>
 </resources>

@@ -1,6 +1,8 @@
 package com.souleven.nothingos.ui
 
-import android.app.AlertDialog
+import androidx.core.content.ContextCompat
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.souleven.nothingos.R
 import android.content.Context
 import android.content.res.TypedArray
 import android.graphics.Color
@@ -67,6 +69,10 @@ class ColorPreference @JvmOverloads constructor(
         updateSummary()
     }
 
+    fun refreshSummary() {
+        updateSummary()
+    }
+
     private fun updateSummary() {
         summary = if (value == VALUE_OFF) {
             "Off — keep the stock adaptive colour"
@@ -94,6 +100,10 @@ class ColorPreference @JvmOverloads constructor(
             hint = "#AARRGGBB"
             setSingleLine()
             if (this@ColorPreference.value != VALUE_OFF) setText(this@ColorPreference.value)
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+            setTextColor(ContextCompat.getColor(context, R.color.menu_ink))
+            setHintTextColor(ContextCompat.getColor(context, R.color.menu_detail_secondary))
+            setBackgroundResource(R.drawable.dialog_edit_field)
         }
 
         val preview = TextView(context).apply {
@@ -153,12 +163,14 @@ class ColorPreference @JvmOverloads constructor(
 
         root.addView(TextView(context).apply {
             text = "Or enter a hex value"
+            setTextColor(ContextCompat.getColor(context, R.color.menu_detail_secondary))
             setPadding(0, dp(12), 0, dp(4))
         })
         root.addView(hexField)
         root.addView(preview)
 
-        AlertDialog.Builder(context)
+        MaterialAlertDialogBuilder(context)
+            .setBackground(ContextCompat.getDrawable(context, R.drawable.dialog_background))
             .setTitle(title)
             .setView(ScrollView(context).apply { addView(root) })
             .setPositiveButton("Apply") { _, _ ->
@@ -169,7 +181,9 @@ class ColorPreference @JvmOverloads constructor(
                 }
             }
             .setNegativeButton("Cancel", null)
-            .show()
+            .create()
+            .glass()
+            .apply { show() }
     }
 
     private fun parse(raw: String?): Int? {
