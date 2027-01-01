@@ -2,8 +2,23 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <!-- 0. Settings Integration -->
+    <PreferenceCategory
+        app:key="cat_settings_integration"
+        app:title="@string/cat_settings_integration"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            app:key="pref_integrate_settings"
+            app:title="@string/pref_integrate_settings_title"
+            app:summary="@string/pref_integrate_settings_summary"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
     <!-- 1. Status Bar -->
     <PreferenceCategory
+        app:key="cat_statusbar"
         app:title="@string/cat_statusbar"
         app:iconSpaceReserved="false">
 
@@ -37,6 +52,7 @@
             app:title="@string/pref_max_notif_icons_title"
             app:summary="@string/pref_max_notif_icons_summary"
             app:dialogTitle="@string/pref_max_notif_icons_dialog_title"
+            app:dialogMessage="@string/pref_max_notif_icons_summary"
             app:iconSpaceReserved="false"
             app:useSimpleSummaryProvider="false" />
 
@@ -55,6 +71,7 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        app:key="cat_quicksettings"
         app:title="@string/cat_quicksettings"
         app:iconSpaceReserved="false">
 
@@ -68,6 +85,7 @@
 
     <!-- 2. Status Bar Clock -->
     <PreferenceCategory
+        app:key="cat_clock"
         app:title="@string/cat_clock"
         app:iconSpaceReserved="false">
 
@@ -90,6 +108,7 @@
             app:title="@string/pref_clock_text"
             app:summary="@string/pref_clock_text_desc"
             app:dialogTitle="@string/pref_clock_text"
+            app:dialogMessage="@string/pref_clock_text_desc"
             app:defaultValue=""
             app:useSimpleSummaryProvider="false"
             app:iconSpaceReserved="false" />
@@ -97,6 +116,7 @@
 
     <!-- Network Speed Indicator -->
     <PreferenceCategory
+        app:key="cat_network_traffic"
         app:title="@string/cat_network_traffic"
         app:iconSpaceReserved="false">
 
@@ -147,6 +167,7 @@
 
     <!-- 3. Device Features -->
     <PreferenceCategory
+        app:key="cat_features"
         app:title="@string/cat_features"
         app:iconSpaceReserved="false">
 
@@ -183,10 +204,75 @@
             app:title="@string/pref_volume_steps"
             app:summary="@string/pref_volume_steps_desc"
             app:iconSpaceReserved="false" />
+
+        <ListPreference
+            app:key="pref_essential_single_action"
+            app:title="@string/pref_essential_single_title"
+            app:dialogTitle="@string/pref_essential_single_title"
+            app:entries="@array/essential_action_entries"
+            app:entryValues="@array/essential_action_values"
+            app:defaultValue="default"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            app:key="pref_essential_single_app"
+            app:title="@string/pref_essential_app_title"
+            app:summary="@string/pref_essential_app_summary"
+            app:iconSpaceReserved="false" />
+
+        <ListPreference
+            app:key="pref_essential_double_action"
+            app:title="@string/pref_essential_double_title"
+            app:dialogTitle="@string/pref_essential_double_title"
+            app:entries="@array/essential_action_entries"
+            app:entryValues="@array/essential_action_values"
+            app:defaultValue="default"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            app:key="pref_essential_double_app"
+            app:title="@string/pref_essential_app_title"
+            app:summary="@string/pref_essential_app_summary"
+            app:iconSpaceReserved="false" />
+
+        <ListPreference
+            app:key="pref_essential_triple_action"
+            app:title="@string/pref_essential_triple_title"
+            app:dialogTitle="@string/pref_essential_triple_title"
+            app:entries="@array/essential_action_entries"
+            app:entryValues="@array/essential_action_values"
+            app:defaultValue="default"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            app:key="pref_essential_triple_app"
+            app:title="@string/pref_essential_app_title"
+            app:summary="@string/pref_essential_app_summary"
+            app:iconSpaceReserved="false" />
+
+        <ListPreference
+            app:key="pref_essential_long_action"
+            app:title="@string/pref_essential_long_title"
+            app:dialogTitle="@string/pref_essential_long_title"
+            app:entries="@array/essential_action_entries"
+            app:entryValues="@array/essential_action_values"
+            app:defaultValue="default"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            app:key="pref_essential_long_app"
+            app:title="@string/pref_essential_app_title"
+            app:summary="@string/pref_essential_app_summary"
+            app:iconSpaceReserved="false" />
     </PreferenceCategory>
 
     <!-- 4. Navigation -->
     <PreferenceCategory
+        app:key="cat_navigation"
         app:title="@string/cat_navigation"
         app:iconSpaceReserved="false">
 
@@ -214,6 +300,7 @@
 
     <!-- 5. Lockscreen -->
     <PreferenceCategory
+        app:key="cat_lockscreen"
         app:title="@string/cat_lockscreen"
         app:iconSpaceReserved="false">
 
@@ -269,6 +356,7 @@
 
     <!-- 6. AI & Misc -->
     <PreferenceCategory
+        app:key="cat_ai_misc"
         app:title="@string/cat_ai_misc"
         app:iconSpaceReserved="false">
 
@@ -298,6 +386,7 @@
             app:title="@string/pref_volume_timeout"
             app:summary="@string/pref_volume_timeout_desc"
             app:dialogTitle="@string/pref_volume_timeout"
+            app:dialogMessage="@string/pref_volume_timeout_desc"
             app:defaultValue=""
             app:useSimpleSummaryProvider="false"
             app:iconSpaceReserved="false" />
@@ -315,10 +404,18 @@
             app:summary="@string/pref_skip_hidden_apps_auth_summary"
             app:defaultValue="false"
             app:iconSpaceReserved="false" />
+
+        <Preference
+            app:key="pref_nothing_icon_pack_apps"
+            app:title="@string/icon_pack_apps_title"
+            app:summary="@string/icon_pack_apps_summary"
+            app:persistent="false"
+            app:iconSpaceReserved="false" />
     </PreferenceCategory>
 
     <!-- 7. Screenshot & Screen recording -->
     <PreferenceCategory
+        app:key="cat_capture"
         app:title="@string/cat_capture"
         app:iconSpaceReserved="false">
 
@@ -340,6 +437,13 @@
             app:iconSpaceReserved="false" />
 
         <SwitchPreferenceCompat
+            app:key="screenshot_disable_flash"
+            app:title="@string/pref_screenshot_disable_flash"
+            app:summary="@string/pref_screenshot_disable_flash_desc"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
             app:key="watermark_force_on"
             app:title="@string/pref_watermark"
             app:summary="@string/pref_watermark_desc"
@@ -349,6 +453,7 @@
 
     <!-- 8. Fingerprint -->
     <PreferenceCategory
+        app:key="cat_fingerprint"
         app:title="@string/cat_fingerprint"
         app:iconSpaceReserved="false">
 
@@ -374,6 +479,7 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        app:key="cat_text_toolbar"
         app:title="@string/cat_text_toolbar"
         app:iconSpaceReserved="false">
 
@@ -465,6 +571,7 @@
 
     <!-- 9. System -->
     <PreferenceCategory
+        app:key="category_system"
         app:title="@string/category_system"
         app:iconSpaceReserved="false">
 
@@ -498,6 +605,7 @@
 
     <!-- 10. Battery & Charging -->
     <PreferenceCategory
+        app:key="cat_battery"
         app:title="@string/cat_battery"
         app:iconSpaceReserved="false">
 

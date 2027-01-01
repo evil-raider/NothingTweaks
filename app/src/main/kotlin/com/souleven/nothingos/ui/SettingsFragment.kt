@@ -4,11 +4,13 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.text.InputType
+import android.widget.EditText
 import android.widget.ArrayAdapter
 import android.widget.TextView
 import android.view.ViewGroup
@@ -25,14 +27,18 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.textfield.TextInputEditText
-import com.google.android.material.textfield.TextInputLayout
 import com.souleven.nothingos.MainHook
 import com.souleven.nothingos.R
 import com.souleven.nothingos.hooks.BatteryCapSeekBarPreference
+import com.souleven.nothingos.hooks.EssentialKeyHooks
+import com.souleven.nothingos.hooks.IconPackScope
 import com.souleven.nothingos.hooks.PowerButtonHooks
 import com.souleven.nothingos.hooks.RemotePreferenceProvider
 import com.souleven.nothingos.hooks.StatusBarIconHooks
 import com.souleven.nothingos.hooks.VolumeStepsHooks
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedPreferenceChangeListener {
 
@@ -43,18 +49,33 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         preferenceManager.sharedPreferencesMode = Context.MODE_PRIVATE
 
         setPreferencesFromResource(R.xml.preferences, rootKey)
+        arguments?.getString(ARG_CATEGORY)?.let { selectedKey ->
+            for (index in preferenceScreen.preferenceCount - 1 downTo 0) {
+                val category = preferenceScreen.getPreference(index)
+                if (category.key != selectedKey) preferenceScreen.removePreference(category)
+            }
+        }
 
         wireFingerprintDependencies()
         wireNetworkTrafficDependencies()
         wireBatteryCapDependencies()
         wirePowerButtonDependencies()
         wireTextToolbar()
+        wireEssentialKey()
+        wireIconPackScope()
 
         requireRebootOnEnable("allow_180_rotation")
         requireRebootOnEnable("pref_advanced_power_menu")
         requireRebootOnEnable("pref_back_gesture_kill")
         requireRebootOnEnable("pref_disable_flag_secure")
         requireRebootOnEnable(PowerButtonHooks.KEY_CUSTOM_APP)
+
+        findPreference<SwitchPreferenceCompat>("pref_integrate_settings")?.setOnPreferenceChangeListener { _, newValue ->
+            val enabled = newValue as Boolean
+            val sp = preferenceManager.sharedPreferences
+            sp?.edit()?.putBoolean("pref_integrate_settings", enabled)?.commit()
+            true
+        }
     }
 
     private fun wireTextToolbar() {
@@ -76,13 +97,68 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         wireNetworkTrafficDependencies()
         wireBatteryCapDependencies()
         wirePowerButtonDependencies()
+        wireEssentialKey()
         updateVolumeStepsSummary()
         updateHideStatusBarIconsSummary()
+        view?.post { styleVisibleRows() }
     }
 
     override fun onPause() {
         preferenceManager.sharedPreferences?.unregisterOnSharedPreferenceChangeListener(this)
         super.onPause()
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        view.setBackgroundColor(Color.TRANSPARENT)
+
+        val density = resources.displayMetrics.density
+        setDivider(null)
+        listView.apply {
+            setBackgroundColor(Color.TRANSPARENT)
+            overScrollMode = View.OVER_SCROLL_NEVER
+            isVerticalScrollBarEnabled = false
+            clipToPadding = false
+            setPadding(
+                paddingLeft,
+                (6 * density).toInt(),
+                paddingRight,
+                (26 * density).toInt()
+            )
+            addOnChildAttachStateChangeListener(object : RecyclerView.OnChildAttachStateChangeListener {
+                override fun onChildViewAttachedToWindow(child: View) {
+                    child.post { styleRow(child) }
+                }
+
+                override fun onChildViewDetachedFromWindow(child: View) = Unit
+            })
+            post { styleVisibleRows() }
+            arguments?.getString(ARG_SCROLL_KEY)?.let { key ->
+                post { scrollToPreference(key) }
+            }
+        }
+    }
+
+    fun glassRows(): List<View> {
+        if (!isAdded || view == null) return emptyList()
+        val list = listView
+        return (0 until list.childCount)
+            .mapNotNull { list.getChildAt(it) }
+            .filter { it.tag != CATEGORY_TAG }
+    }
+
+    private fun styleVisibleRows() {
+        val list = listView ?: return
+        for (index in 0 until list.childCount) {
+            styleRow(list.getChildAt(index))
+        }
+    }
+
+    private fun styleRow(row: View) {
+        val ctx = context ?: return
+        row.findViewById<TextView>(android.R.id.title)?.typeface = Fonts.display(ctx)
+        row.findViewById<TextView>(android.R.id.summary)?.typeface = Fonts.body(ctx)
+        row.findViewById<TextView>(R.id.seekbar_value)?.typeface = Fonts.mono(ctx)
     }
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
@@ -105,6 +181,29 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             updateHideStatusBarIconsSummary()
         }
 
+        if (key == "pref_integrate_settings") {
+            val enabled = sharedPreferences?.getBoolean("pref_integrate_settings", false) ?: false
+            if (enabled) {
+                android.widget.Toast.makeText(
+                    ctx,
+                    getString(R.string.toast_settings_scope),
+                    android.widget.Toast.LENGTH_LONG
+                ).show()
+
+                CoroutineScope(Dispatchers.IO).launch {
+                    try {
+                        Runtime.getRuntime().exec(arrayOf("su", "-c", "am force-stop com.android.settings"))
+                    } catch (_: Throwable) {}
+                }
+            } else {
+                CoroutineScope(Dispatchers.IO).launch {
+                    try {
+                        Runtime.getRuntime().exec(arrayOf("su", "-c", "am force-stop com.android.settings"))
+                    } catch (_: Throwable) {}
+                }
+            }
+        }
+
         try {
             val intent = Intent("com.souleven.nothingos.PREFERENCES_CHANGED").apply {
                 setPackage("android")
@@ -121,6 +220,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             }
             ctx.sendBroadcast(intent)
         } catch (_: Throwable) {}
+        view?.post { styleVisibleRows() }
     }
 
     private fun requireRebootOnEnable(preferenceKey: String) {
@@ -128,7 +228,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             if (newValue == true) {
                 android.widget.Toast.makeText(
                     requireContext(),
-                    "Please reboot your phone to enable this feature.",
+                    getString(R.string.toast_reboot_required),
                     android.widget.Toast.LENGTH_LONG
                 ).show()
             }
@@ -136,10 +236,16 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         }
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        listView.isNestedScrollingEnabled = false
-        listView.clipToPadding = false
+    companion object {
+        const val ARG_CATEGORY = "menu_category"
+        const val ARG_SCROLL_KEY = "menu_scroll_key"
+        private const val CATEGORY_TAG = "nothingCategoryHeading"
+    }
+
+    val categoryKey: String? get() = arguments?.getString(ARG_CATEGORY)
+
+    fun scrollToPreferenceKey(key: String?) {
+        if (key != null) scrollToPreference(key)
     }
 
     private fun wireFingerprintDependencies() {
@@ -150,6 +256,11 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         fun apply(masterOn: Boolean, randomOn: Boolean) {
             random.isEnabled = masterOn
             color.isEnabled = masterOn && !randomOn
+            if (color.isEnabled) {
+                color.refreshSummary()
+            } else {
+                color.summary = getString(R.string.pref_fp_color_desc)
+            }
         }
 
         master.setOnPreferenceChangeListener { _: Preference, newValue: Any ->
@@ -215,7 +326,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                 if (ctx != null) {
                     android.widget.Toast.makeText(
                         ctx,
-                        "Please reboot your phone to enable this feature.",
+                        getString(R.string.toast_reboot_required),
                         android.widget.Toast.LENGTH_LONG
                     ).show()
                 }
@@ -223,6 +334,49 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                 resetCapToDefault()
             }
             true
+        }
+    }
+
+    private fun wireEssentialKey() {
+        for (gesture in EssentialKeyHooks.GESTURES) {
+            val actionKey = EssentialKeyHooks.keyAction(gesture)
+            val appKey = EssentialKeyHooks.keyApp(gesture)
+            val actionPref = findPreference<ListPreference>(actionKey) ?: continue
+            val appPref = findPreference<Preference>(appKey) ?: continue
+
+            fun refreshApp() {
+                val savedPkg = preferenceManager.sharedPreferences?.getString(appKey, null)
+                if (!savedPkg.isNullOrEmpty()) {
+                    try {
+                        val pm = requireContext().packageManager
+                        val info = pm.getApplicationInfo(savedPkg, 0)
+                        appPref.summary = pm.getApplicationLabel(info)
+                        appPref.icon = pm.getApplicationIcon(info)
+                    } catch (_: Throwable) {
+                        appPref.summary = savedPkg
+                        appPref.icon = null
+                    }
+                } else {
+                    appPref.summary = getString(R.string.pref_essential_app_summary)
+                    appPref.icon = null
+                }
+            }
+
+            actionPref.setOnPreferenceChangeListener { _, newValue ->
+                val isApp = newValue == EssentialKeyHooks.ACTION_APP
+                appPref.isVisible = isApp
+                if (isApp && preferenceManager.sharedPreferences?.getString(appKey, null).isNullOrEmpty()) {
+                    showAppPickerDialog(appPref, appKey)
+                }
+                true
+            }
+            appPref.setOnPreferenceClickListener {
+                showAppPickerDialog(appPref, appKey)
+                true
+            }
+
+            appPref.isVisible = actionPref.value == EssentialKeyHooks.ACTION_APP
+            refreshApp()
         }
     }
 
@@ -273,12 +427,23 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         updateAppSummaryAndIcon()
     }
 
-    private fun showAppPickerDialog(appPref: Preference) {
+    private fun wireIconPackScope() {
+        val preference = findPreference<Preference>(IconPackScope.KEY_APPS) ?: return
+        preference.setOnPreferenceClickListener {
+            if (childFragmentManager.findFragmentByTag(preference.key) == null) {
+                IconPackAppsDialog().show(childFragmentManager, preference.key)
+            }
+            true
+        }
+    }
+
+    private fun showAppPickerDialog(appPref: Preference, prefKey: String = PowerButtonHooks.KEY_APP) {
         val ctx = context ?: return
         val dialogView = layoutInflater.inflate(R.layout.dialog_app_picker, null)
         val searchEdit = dialogView.findViewById<TextInputEditText>(R.id.search_edit_text)
         val recyclerView = dialogView.findViewById<RecyclerView>(R.id.apps_recycler_view)
         val emptyView = dialogView.findViewById<View>(R.id.no_apps_found)
+        dialogView.findViewById<View>(R.id.apps_list_container).applyAppPickerListHeight(activity)
 
         recyclerView.layoutManager = LinearLayoutManager(ctx)
 
@@ -288,6 +453,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             .setView(dialogView)
             .setNegativeButton(android.R.string.cancel, null)
             .create()
+            .glass()
 
         Thread {
             val pm = ctx.packageManager
@@ -338,10 +504,10 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             activity?.runOnUiThread {
                 if (!isAdded || isDetached) return@runOnUiThread
                 val adapter = AppPickerAdapter(appList) { selectedApp ->
-                    preferenceManager.sharedPreferences?.edit()?.putString(PowerButtonHooks.KEY_APP, selectedApp.packageName)?.apply()
+                    preferenceManager.sharedPreferences?.edit()?.putString(prefKey, selectedApp.packageName)?.apply()
                     appPref.summary = selectedApp.label
                     appPref.icon = selectedApp.icon
-                    onSharedPreferenceChanged(preferenceManager.sharedPreferences, PowerButtonHooks.KEY_APP)
+                    onSharedPreferenceChanged(preferenceManager.sharedPreferences, prefKey)
                     dialog.dismiss()
                 }
                 recyclerView.adapter = adapter
@@ -367,9 +533,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
 
     private fun showCustomEditTextDialog(preference: EditTextPreference) {
         val ctx = context ?: return
-        val dialogView = layoutInflater.inflate(R.layout.dialog_preference_edittext, null)
-        val textInputLayout = dialogView.findViewById<TextInputLayout>(R.id.text_input_layout)
-        val editText = dialogView.findViewById<TextInputEditText>(R.id.edit_text)
+        val builder = MaterialAlertDialogBuilder(ctx)
+        val dialogView = android.view.LayoutInflater.from(builder.context).inflate(R.layout.dialog_preference_edittext, null)
+        val editText = dialogView.findViewById<EditText>(R.id.edit_text)
         val messageView = dialogView.findViewById<TextView>(R.id.dialog_message)
 
         val message = preference.dialogMessage
@@ -378,7 +544,6 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             messageView.visibility = View.VISIBLE
         }
 
-        textInputLayout.hint = preference.dialogTitle ?: preference.title
         editText.setText(preference.text)
         if (editText.text != null) {
             editText.setSelection(editText.text!!.length)
@@ -390,7 +555,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             editText.inputType = InputType.TYPE_CLASS_TEXT
         }
 
-        val dialog = MaterialAlertDialogBuilder(ctx)
+        val dialog = builder
             .setTitle(preference.dialogTitle ?: preference.title)
             .setBackground(ContextCompat.getDrawable(ctx, R.drawable.dialog_background))
             .setView(dialogView)
@@ -402,10 +567,12 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             }
             .setNegativeButton(android.R.string.cancel, null)
             .create()
+            .glass()
 
         dialog.window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
         dialog.show()
 
+        dialog.findViewById<TextView>(com.google.android.material.R.id.alertTitle)?.labelFor = editText.id
         editText.requestFocus()
         editText.post {
             val imm = ctx.getSystemService(Context.INPUT_METHOD_SERVICE) as? android.view.inputmethod.InputMethodManager
@@ -419,14 +586,15 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
         val entryValues = preference.entryValues ?: return
         val currentIndex = preference.findIndexOfValue(preference.value)
 
+        val builder = MaterialAlertDialogBuilder(ctx)
         val adapter = ArrayAdapter(
-            ctx,
+            builder.context,
             R.layout.dialog_list_item_singlechoice,
             android.R.id.text1,
             entries
         )
 
-        MaterialAlertDialogBuilder(ctx)
+        builder
             .setTitle(preference.dialogTitle ?: preference.title)
             .setBackground(ContextCompat.getDrawable(ctx, R.drawable.dialog_background))
             .setSingleChoiceItems(adapter, currentIndex) { dialog, which ->
@@ -439,7 +607,9 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
                 dialog.dismiss()
             }
             .setNegativeButton(android.R.string.cancel, null)
-            .show()
+            .create()
+            .glass()
+            .apply { show() }
     }
 
     override fun onPreferenceTreeClick(preference: Preference): Boolean {
@@ -560,6 +730,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             .setNeutralButton(R.string.reset_txt, null)
             .setNegativeButton(android.R.string.cancel, null)
             .create()
+            .glass()
 
         dialog.show()
 
@@ -646,6 +817,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedP
             .setPositiveButton(android.R.string.ok, null)
             .setNeutralButton(R.string.reset_txt, null)
             .create()
+            .glass()
 
         dialog.show()
 

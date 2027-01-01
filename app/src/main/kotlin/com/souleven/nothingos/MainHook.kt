@@ -27,10 +27,14 @@ import com.souleven.nothingos.hooks.NetworkTrafficHooks
 import com.souleven.nothingos.hooks.BatteryCapHooks
 import com.souleven.nothingos.hooks.PowerButtonHooks
 import com.souleven.nothingos.hooks.VolumeStepsHooks
+import com.souleven.nothingos.hooks.EssentialKeyHooks
+import com.souleven.nothingos.hooks.IconPackScopeHooks
 import com.souleven.nothingos.hooks.LauncherHooks
 import com.souleven.nothingos.hooks.StatusBarIconHooks
 import com.souleven.nothingos.hooks.QsTileColorHooks
 import com.souleven.nothingos.hooks.TextToolbarHooks
+import com.souleven.nothingos.hooks.ScreenshotHooks
+import com.souleven.nothingos.hooks.SettingsHooks
 import de.robv.android.xposed.IXposedHookLoadPackage
 import de.robv.android.xposed.XC_MethodHook
 import de.robv.android.xposed.XC_MethodReplacement
@@ -45,6 +49,7 @@ class MainHook : IXposedHookLoadPackage {
         const val PREFS_NAME = "settings"
         const val PKG_SYSTEMUI = "com.android.systemui"
         const val PKG_LAUNCHER = "com.nothing.launcher"
+        const val PKG_SETTINGS = "com.android.settings"
         const val PKG_SELF = "com.souleven.nothingos"
     }
 
@@ -57,6 +62,7 @@ class MainHook : IXposedHookLoadPackage {
         val allowedPackages = listOf(
             PKG_SYSTEMUI,
             PKG_LAUNCHER,
+            PKG_SETTINGS,
             "android",
             "com.google.android.inputmethod.latin"
         )
@@ -103,6 +109,7 @@ class MainHook : IXposedHookLoadPackage {
         val hooks = mutableListOf<Pair<String, HookModule>>()
         if (lpparam.packageName == PKG_SYSTEMUI) {
             hooks.add("FeatureFlagHooks" to FeatureFlagHooks())
+            hooks.add("ScreenshotHooks" to ScreenshotHooks())
             hooks.add("VolumeHooks" to VolumeHooks())
             hooks.add("GlimpseHooks" to GlimpseHooks())
             hooks.add("LockScreenHooks" to LockScreenHooks())
@@ -112,7 +119,6 @@ class MainHook : IXposedHookLoadPackage {
             hooks.add("AIClipboardHooks" to AIClipboardHooks())
             hooks.add("MiscHooks" to MiscHooks())
             hooks.add("PowerMenuHooks" to PowerMenuHooks())
-            hooks.add("BackGestureKillHooks" to BackGestureKillHooks())
             hooks.add("NotificationIconHooks" to NotificationIconHooks())
             hooks.add("SpacingHooks" to SpacingHooks())
             hooks.add("StatusBarGestureHooks" to StatusBarGestureHooks())
@@ -128,9 +134,15 @@ class MainHook : IXposedHookLoadPackage {
         }
         if (lpparam.packageName == PKG_SYSTEMUI || lpparam.packageName == PKG_LAUNCHER) {
             hooks.add("NavBarHooks" to NavBarHooks())
+            hooks.add("BackGestureKillHooks" to BackGestureKillHooks())
         }
         if (lpparam.packageName == PKG_LAUNCHER) {
             hooks.add("LauncherHooks" to LauncherHooks())
+            hooks.add("IconPackScopeHooks" to IconPackScopeHooks())
+        }
+        if (lpparam.packageName == PKG_SETTINGS) {
+            XposedBridge.log("$TAG [MainHook] Hooking com.android.settings (process: ${lpparam.processName})")
+            hooks.add("SettingsHooks" to SettingsHooks())
         }
         if (lpparam.packageName == "com.google.android.inputmethod.latin") {
             hooks.add("ImeNavBarHooks" to ImeNavBarHooks())
@@ -141,6 +153,7 @@ class MainHook : IXposedHookLoadPackage {
             hooks.add("BatteryCapHooks" to BatteryCapHooks())
             hooks.add("PowerButtonHooks" to PowerButtonHooks())
             hooks.add("VolumeStepsHooks" to VolumeStepsHooks())
+            hooks.add("EssentialKeyHooks" to EssentialKeyHooks())
         }
 
         if (lpparam.packageName == "android" || lpparam.packageName == PKG_SYSTEMUI) {

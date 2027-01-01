@@ -6,6 +6,11 @@
     <string name="status_active_desc">Хуки успешно загружены.</string>
     <string name="status_inactive_desc">Включите Nothing Tweaks в LSPosed, выберите нужные приложения, затем перезагрузите устройство.</string>
 
+    <!-- Settings Integration -->
+    <string name="cat_settings_integration">Интеграция в Настройки</string>
+    <string name="pref_integrate_settings_title">Показывать в Настройках</string>
+    <string name="pref_integrate_settings_summary">Отображать Nothing Tweaks в верхней части системных настроек. При желании вы можете скрыть значок приложения из лаунчера.</string>
+
     <!-- System -->
     <string name="category_system">Система</string>
     
@@ -21,6 +26,8 @@
     <string name="dialog_select_app">Выберите приложение</string>
     <string name="search_apps">Поиск приложений…</string>
     <string name="no_apps_found">Приложения не найдены</string>
+    <string name="search_features">Поиск функций</string>
+    <string name="no_features_found">Подходящие функции не найдены</string>
 
     <!-- Lockscreen -->
     <string name="cat_lockscreen">Экран блокировки</string>
@@ -56,8 +63,8 @@
     <string name="title_hide_ime_bar">Скрыть пустое место под клавиатурой</string>
     <string name="summary_hide_ime_bar">Убирает пустое пространство под клавиатурой и скрывает полоску навигации при наборе текста</string>
 
-    <string name="pref_back_gesture_kill_title">Долгий свайп «Назад» для закрытия приложения</string>
-    <string name="pref_back_gesture_kill_summary">Удерживайте свайп «Назад», затем отпустите, чтобы принудительно остановить текущее приложение.</string>
+    <string name="pref_back_gesture_kill_title">Удержание «Назад» для закрытия</string>
+    <string name="pref_back_gesture_kill_summary">Удерживайте жест «Назад» или кнопку «Назад», чтобы принудительно остановить текущее приложение.</string>
 
     <!-- Status bar -->
     <string name="cat_statusbar">Строка состояния</string>
@@ -68,8 +75,6 @@
     <string name="pref_max_notif_icons_title">Лимит значков уведомлений</string>
     <string name="pref_max_notif_icons_summary">Максимальное количество значков уведомлений для отображения в строке состояния и AOD. Оставьте пустым для значения по умолчанию.</string>
 
-    <string name="pref_reduce_edge_padding_title">Уменьшить отступы по краям</string>
-    <string name="pref_reduce_edge_padding_summary">Уменьшает пустое пространство по левому и правому краям строки состояния.</string>
     <string name="pref_status_bar_padding_title">Отступ по краям строки состояния</string>
     <string name="pref_status_bar_padding_summary">Сдвиньте до конца влево для значения по умолчанию</string>
     <string name="status_bar_padding_default">По умолчанию</string>
@@ -135,8 +140,6 @@
     <string name="pref_watermark_desc">По умолчанию отключено. При включении рисует «SN:» + серийный номер вашего устройства на каждом скриншоте.</string>
 
     <string name="pref_record_limit">Качество записи экрана</string>
-    <string name="pref_record_limit_desc">Ограничивает разрешение или частоту кадров в ScreenMediaRecorder. Если отключено, сохраняется стандартное поведение.</string>
-    
     <string name="record_limit_off">Отключено — по умолчанию</string>
     <string name="record_limit_720p">720p</string>
     <string name="record_limit_60fps_1080p">1080p / 60fps</string>
@@ -152,7 +155,6 @@
 
     <string name="pref_fp_color">Пользовательский цвет</string>
     <string name="pref_fp_color_desc">Используется, когда случайный цвет отключен.</string>
-
     <!-- Device Features -->
     <string name="cat_features">Функции устройства</string>
 
@@ -190,6 +192,15 @@
     <string name="volume_steps_default">По умолчанию</string>
     <string name="pref_skip_hidden_apps_auth_title">Разблокировать скрытые приложения напрямую</string>
     <string name="pref_skip_hidden_apps_auth_summary">Открывать скрытые приложения без запроса отпечатка пальца или пароля</string>
+    <string name="icon_pack_apps_title">Цветные значки</string>
+    <string name="icon_pack_apps_summary">Выбранные приложения сохранят исходный значок, остальные станут монохромными.</string>
+    <string name="icon_pack_monochrome_requirement">Нет монохромного значка</string>
+    <string name="icon_pack_select_all">Выбрать все</string>
+    <string name="icon_pack_deselect_all">Снять выбор</string>
+    <string name="icon_pack_filter_native">Скрыть лишние</string>
+    <string name="icon_pack_preview">Показать монохромные значки</string>
+    <string name="icon_pack_preview_off">Вернуть исходные значки</string>
+    <string name="icon_pack_load_error">Не удалось загрузить список приложений</string>
 
     <string name="pref_hide_statusbar_icons">Скрыть больше значков строки состояния</string>
     <string name="pref_hide_statusbar_icons_desc">Выберите дополнительные значки строки состояния для скрытия в реальном времени.</string>
@@ -199,6 +210,45 @@
     <string name="hide_icon_sim1">Индикатор SIM 1</string>
     <string name="hide_icon_sim2">Индикатор SIM 2</string>
     <string name="hide_icon_alarm">Будильник</string>
+    <string name="hide_icon_dual_sim">Индикатор Dual SIM</string>
+    <string name="pref_screenshot_disable_flash">Отключить вспышку скриншота</string>
+    <string name="pref_screenshot_disable_flash_desc">Отключает белую вспышку экрана при создании снимка экрана.</string>
+
+    <!-- Essential key -->
+    <string name="pref_essential_single_title">Клавиша Essential: Однократное нажатие</string>
+    <string name="pref_essential_double_title">Клавиша Essential: Двойное нажатие</string>
+    <string name="pref_essential_triple_title">Клавиша Essential: Тройное нажатие</string>
+    <string name="pref_essential_long_title">Клавиша Essential: Долгое нажатие</string>
+    <string name="pref_essential_app_title">Приложение</string>
+    <string name="pref_essential_app_summary">Выберите приложение</string>
+    <string name="essential_action_default">По умолчанию</string>
+    <string name="essential_action_none">Ничего не делать</string>
+    <string name="essential_action_flashlight">Переключить фонарик</string>
+    <string name="essential_action_ringer">Переключить режим звука</string>
+    <string name="essential_action_screenshot">Сделать снимок экрана</string>
+    <string name="essential_action_app">Открыть приложение</string>
+
+    <!-- About & Developer Credits -->
+    <string name="about_category_title">О программе и благодарности</string>
+    <string name="about_developer_header">РАЗРАБОТЧИК</string>
+    <string name="about_developer_name">Ayush Maurya</string>
+    <string name="about_developer_handle">Revealed SoulEven (@RevealedSoulEven)</string>
+    <string name="about_developer_url">https://github.com/RevealedSoulEven</string>
+    <string name="about_source_title">Исходный код</string>
+    <string name="about_source_summary">Репозиторий GitHub</string>
+    <string name="about_source_url">https://github.com/RevealedSoulEven/NothingTweaks</string>
+    <string name="about_issue_title">Сообщить об ошибке</string>
+    <string name="about_issue_summary">Отправить отчет об ошибке на GitHub</string>
+    <string name="about_issue_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
+    <string name="about_feature_title">Предложить функцию</string>
+    <string name="about_feature_summary">Предложить новые идеи или функции</string>
+    <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
+    <string name="about_tagline">Сделано с ❤ для Nothing OS</string>
+    <string name="app_version_line">Nothing Tweaks v%1$s</string>
+    <string name="toast_root_required">Разрешение root не предоставлено</string>
+    <string name="toast_browser_unavailable">Не удалось открыть браузер</string>
+    <string name="toast_settings_scope">Интегрировано в Настройки. (Убедитесь, что \'Настройки\' отмечены в области видимости LSPosed)</string>
+    <string name="toast_reboot_required">Перезагрузите телефон, чтобы включить эту функцию.</string>
 
     <string name="pref_max_notif_icons_dialog_title">Формат: X,Y (X=статус-бар, Y=AOD)</string>
 

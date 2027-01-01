@@ -34,7 +34,31 @@
         <item name="colorError">@color/md_error</item>
         <item name="colorOnError">@color/md_on_error</item>
 
-        <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.Nothing.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.Nothing.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Nothing.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Nothing.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Nothing.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Nothing.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Nothing.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Nothing.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Nothing.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Nothing.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Nothing.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Nothing.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Nothing.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Nothing.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Nothing.LabelSmall</item>
+
+        <item name="android:textAppearanceSmall">@style/TextAppearance.Nothing.BodyMedium</item>
+        <item name="android:textAppearanceMedium">@style/TextAppearance.Nothing.BodyLarge</item>
+        <item name="android:textAppearanceLarge">@style/TextAppearance.Nothing.TitleLarge</item>
+
+        <item name="preferenceTheme">@style/PreferenceThemeOverlay.Nothing</item>
+        <item name="actionButtonStyle">@style/Widget.NothingTweaks.ActionButton</item>
         <item name="alertDialogTheme">@style/ThemeOverlay.Nothing.MaterialAlertDialog</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Nothing.MaterialAlertDialog</item>
 
@@ -47,10 +71,25 @@
     </style>
 
     <style name="ThemeOverlay.Nothing.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="colorSurface">?attr/colorSurfaceContainer</item>
-        <item name="colorSurfaceContainerHigh">?attr/colorSurfaceContainer</item>
+        <item name="colorPrimary">@color/menu_accent</item>
+        <item name="colorOnPrimary">@color/menu_accent_ink</item>
+        <item name="colorPrimaryContainer">@color/menu_accent_muted</item>
+        <item name="colorOnPrimaryContainer">@color/menu_ink</item>
+        <item name="colorOnSurface">@color/menu_ink</item>
+        <item name="colorOnSurfaceVariant">@color/menu_detail_secondary</item>
+        <item name="colorOutline">@color/dialog_outline</item>
+        <item name="colorOutlineVariant">@color/dialog_outline_variant</item>
+        <item name="colorSurfaceVariant">@color/dialog_track</item>
+        <item name="colorSurfaceContainerHighest">@color/dialog_track</item>
+        <item name="colorSurface">@color/dialog_body_bottom</item>
+        <item name="colorSurfaceContainer">@color/dialog_body_bottom</item>
+        <item name="colorSurfaceContainerHigh">@color/dialog_body_top</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="colorControlActivated">@color/menu_accent</item>
+        <item name="android:colorAccent">@color/menu_accent</item>
+        <item name="android:backgroundDimAmount">0.54</item>
         <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.Nothing.Dialog</item>
-        <item name="buttonBarPositiveButtonStyle">@style/Widget.Nothing.Button.Dialog</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Nothing.Button.Dialog.Confirm</item>
         <item name="buttonBarNegativeButtonStyle">@style/Widget.Nothing.Button.Dialog</item>
         <item name="buttonBarNeutralButtonStyle">@style/Widget.Nothing.Button.Dialog</item>
     </style>
@@ -59,8 +98,22 @@
         <item name="cornerSize">24dp</item>
     </style>
 
+    <style name="Widget.NothingTweaks.ActionButton" parent="Widget.AppCompat.ActionButton">
+        <item name="android:minWidth">60dp</item>
+        <item name="android:minHeight">56dp</item>
+    </style>
+
     <style name="Widget.Nothing.Button.Dialog" parent="Widget.Material3.Button.TextButton.Dialog">
-        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:textColor">@color/menu_detail_secondary</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="fontFamily">@font/inter_medium</item>
+    </style>
+
+    <style name="Widget.Nothing.Button.Dialog.Confirm" parent="Widget.Nothing.Button.Dialog">
+        <item name="android:textColor">@color/menu_accent_ink</item>
+        <item name="backgroundTint">@color/menu_accent</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="android:minWidth">72dp</item>
     </style>
 
 </resources>

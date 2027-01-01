@@ -3,10 +3,17 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
+        android:id="@+id/action_search"
+        android:title="@string/search_features"
+        android:icon="@drawable/ic_search"
+        app:iconTint="@color/menu_ink"
+        app:showAsAction="always" />
+
+    <item
         android:id="@+id/action_restart"
         android:title="@string/restart_txt"
         android:icon="@drawable/ic_restart"
-        app:iconTint="@color/restart_icon_color"
+        app:iconTint="@color/menu_ink"
         app:showAsAction="always" />
 
 </menu>

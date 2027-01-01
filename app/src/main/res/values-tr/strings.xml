@@ -6,6 +6,11 @@
     <string name="status_active_desc">Hook\'lar başarıyla yüklendi.</string>
     <string name="status_inactive_desc">LSPosed\'de Nothing Tweaks\'i etkinleştirin, kapsamdaki uygulamaları seçin, ardından cihazı yeniden başlatın.</string>
 
+    <!-- Settings Integration -->
+    <string name="cat_settings_integration">Ayarlar Entegrasyonu</string>
+    <string name="pref_integrate_settings_title">Ayarlarda Göster</string>
+    <string name="pref_integrate_settings_summary">Nothing Tweaks\'i Sistem Ayarları\'nın en üstünde gösterin. İsterseniz uygulama simgesini başlatıcınızdan gizleyebilirsiniz.</string>
+
     <!-- System -->
     <string name="category_system">Sistem</string>
     
@@ -21,6 +26,8 @@
     <string name="dialog_select_app">Uygulama Seç</string>
     <string name="search_apps">Uygulama ara…</string>
     <string name="no_apps_found">Uygulama bulunamadı</string>
+    <string name="search_features">Özellik ara</string>
+    <string name="no_features_found">Eşleşen özellik yok</string>
 
     <!-- Lockscreen -->
     <string name="cat_lockscreen">Kilit Ekranı</string>
@@ -54,10 +61,10 @@
     <string name="pref_transparent_nav_bar_desc">Hareket çubuğunu (pill) görünmez yapar ancak hareketler ve Circle to Search için tam işlevselliğini korur.\n\nNOT: Önce sistem ayarlarınızdan gezinme çubuğunu etkinleştirmeniz, ayrıca Circle to Search özelliğinin sistem ayarlarınızda açık olduğundan emin olmanız GEREKİR, ardından çubuğu gizlemek için bunu açın!</string>
 
     <string name="title_hide_ime_bar">Klavye Boşluğunu Gizle</string>
-    <string name="summary_hide_ime_bar">Klavyenin altındaki boş alanı kaldırır ve yazarken gezinme tutamacını gizler</string>
+    <string name="summary_hide_ime_bar">Klavyenin altındaki boş alanı kaldırır ve yazarken gezinme tutamağını gizler</string>
 
-    <string name="pref_back_gesture_kill_title">Uygulamayı Kapatmak İçin Uzun Geri Kaydırma</string>
-    <string name="pref_back_gesture_kill_summary">Geri kaydırma hareketini basılı tutup bırakarak ön plandaki uygulamayı zorla durdurun.</string>
+    <string name="pref_back_gesture_kill_title">Uygulamayı Kapatmak İçin Geriye Basılı Tut</string>
+    <string name="pref_back_gesture_kill_summary">Ön plandaki uygulamayı zorla durdurmak için geri hareketine veya geri düğmesine basılı tutun.</string>
 
     <!-- Status bar -->
     <string name="cat_statusbar">Durum Çubuğu</string>
@@ -69,8 +76,6 @@
     <string name="pref_max_notif_icons_summary">Durum çubuğunda ve AOD\'de gösterilecek maksimum bildirim simgesi sayısı. Varsayılan için boş bırakın.</string>
     <string name="pref_max_notif_icons_dialog_title">Biçim: X,Y (X=durum çubuğu, Y=AOD)</string>
 
-    <string name="pref_reduce_edge_padding_title">Kenar Boşluğunu Azalt</string>
-    <string name="pref_reduce_edge_padding_summary">Durum çubuğunun sol ve sağ kenarlarındaki boş alanı azaltır.</string>
     <string name="pref_status_bar_padding_title">Durum çubuğu kenar boşluğu</string>
     <string name="pref_status_bar_padding_summary">Varsayılan için en sola kaydırın</string>
     <string name="status_bar_padding_default">Varsayılan</string>
@@ -136,8 +141,6 @@
     <string name="pref_watermark_desc">Varsayılan olarak kapalıdır. Açıldığında her ekran görüntüsünün üzerine "SN:" + cihaz seri numaranızı çizer.</string>
 
     <string name="pref_record_limit">Ekran Kaydı Kalitesi</string>
-    <string name="pref_record_limit_desc">ScreenMediaRecorder içinde çözünürlük veya kare hızı sınırlaması uygular. Kapalıyken varsayılan davranış değişmez.</string>
-    
     <string name="record_limit_off">Kapalı — varsayılanı koru</string>
     <string name="record_limit_720p">720p</string>
     <string name="record_limit_60fps_1080p">1080p / 60fps</string>
@@ -153,7 +156,6 @@
 
     <string name="pref_fp_color">Özel renk</string>
     <string name="pref_fp_color_desc">Rastgele kapalıyken kullanılır.</string>
-
     <!-- Device Features -->
     <string name="cat_features">Cihaz Özellikleri</string>
 
@@ -191,6 +193,15 @@
     <string name="volume_steps_default">Varsayılan</string>
     <string name="pref_skip_hidden_apps_auth_title">Gizli uygulamaların kilidini doğrudan aç</string>
     <string name="pref_skip_hidden_apps_auth_summary">Parmak izi veya şifre istemeden gizli uygulamalar çekmecesini aç</string>
+    <string name="icon_pack_apps_title">Renkli simgeler</string>
+    <string name="icon_pack_apps_summary">Seçtiğiniz uygulamalar özgün simgesini korur, diğerleri tek renkli olur.</string>
+    <string name="icon_pack_monochrome_requirement">Tek renkli simge yok</string>
+    <string name="icon_pack_select_all">Tümünü seç</string>
+    <string name="icon_pack_deselect_all">Seçimi kaldır</string>
+    <string name="icon_pack_filter_native">Gereksizleri gizle</string>
+    <string name="icon_pack_preview">Tek renkli simgeleri göster</string>
+    <string name="icon_pack_preview_off">Özgün simgelere dön</string>
+    <string name="icon_pack_load_error">Uygulama listesi yüklenemedi</string>
 
     <string name="pref_hide_statusbar_icons">Daha fazla durum çubuğu simgesini gizle</string>
     <string name="pref_hide_statusbar_icons_desc">Gerçek zamanlı olarak gizlenecek ek durum çubuğu simgelerini seçin.</string>
@@ -200,4 +211,43 @@
     <string name="hide_icon_sim1">SIM 1 göstergesi</string>
     <string name="hide_icon_sim2">SIM 2 göstergesi</string>
     <string name="hide_icon_alarm">Alarm</string>
+    <string name="hide_icon_dual_sim">Çift SIM göstergesi</string>
+    <string name="pref_screenshot_disable_flash">Ekran görüntüsü flaşını devre dışı bırak</string>
+    <string name="pref_screenshot_disable_flash_desc">Ekran görüntüsü alırken beyaz ekran flaşını devre dışı bırakır.</string>
+
+    <!-- Essential key -->
+    <string name="pref_essential_single_title">Essential tuşu: Tek basış</string>
+    <string name="pref_essential_double_title">Essential tuşu: Çift basış</string>
+    <string name="pref_essential_triple_title">Essential tuşu: Üç basış</string>
+    <string name="pref_essential_long_title">Essential tuşu: Uzun basış</string>
+    <string name="pref_essential_app_title">Uygulama</string>
+    <string name="pref_essential_app_summary">Bir uygulama seçin</string>
+    <string name="essential_action_default">Sistem varsayılanı</string>
+    <string name="essential_action_none">Hiçbir şey yapma</string>
+    <string name="essential_action_flashlight">El fenerini aç/kapat</string>
+    <string name="essential_action_ringer">Ses modunu değiştir</string>
+    <string name="essential_action_screenshot">Ekran görüntüsü al</string>
+    <string name="essential_action_app">Uygulama aç</string>
+
+    <!-- About & Developer Credits -->
+    <string name="about_category_title">Hakkında &amp; Emeği Geçenler</string>
+    <string name="about_developer_header">GELİŞTİRİCİ</string>
+    <string name="about_developer_name">Ayush Maurya</string>
+    <string name="about_developer_handle">Revealed SoulEven (@RevealedSoulEven)</string>
+    <string name="about_developer_url">https://github.com/RevealedSoulEven</string>
+    <string name="about_source_title">Kaynak Kodu</string>
+    <string name="about_source_summary">GitHub deposu</string>
+    <string name="about_source_url">https://github.com/RevealedSoulEven/NothingTweaks</string>
+    <string name="about_issue_title">Sorun Bildir</string>
+    <string name="about_issue_summary">GitHub üzerinden hata raporu gönderin</string>
+    <string name="about_issue_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
+    <string name="about_feature_title">Özellik İsteğinde Bulun</string>
+    <string name="about_feature_summary">Yeni fikirler veya özellik istekleri önerin</string>
+    <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
+    <string name="about_tagline">Nothing OS için ❤ ile yapıldı</string>
+    <string name="app_version_line">Nothing Tweaks v%1$s</string>
+    <string name="toast_root_required">Root izni verilmedi</string>
+    <string name="toast_browser_unavailable">Tarayıcı açılamıyor</string>
+    <string name="toast_settings_scope">Ayarlar\'a entegre edildi. (LSPosed kapsamında \'Ayarlar\'ın işaretli olduğundan emin olun)</string>
+    <string name="toast_reboot_required">Bu özelliği etkinleştirmek için lütfen telefonunuzu yeniden başlatın.</string>
 </resources>

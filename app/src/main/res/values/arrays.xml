@@ -4,6 +4,7 @@
         <item>android</item>
         <item>com.android.systemui</item>
         <item>com.nothing.launcher</item>
+        <item>com.android.settings</item>
         <item>com.google.android.inputmethod.latin</item>
     </string-array>
 
@@ -94,5 +95,23 @@
         <item>14</item>
         <item>15</item>
         <item>16</item>
+    </string-array>
+
+    <string-array name="essential_action_entries">
+        <item>@string/essential_action_default</item>
+        <item>@string/essential_action_none</item>
+        <item>@string/essential_action_flashlight</item>
+        <item>@string/essential_action_ringer</item>
+        <item>@string/essential_action_screenshot</item>
+        <item>@string/essential_action_app</item>
+    </string-array>
+
+    <string-array name="essential_action_values" translatable="false">
+        <item>default</item>
+        <item>none</item>
+        <item>flashlight</item>
+        <item>ringer</item>
+        <item>screenshot</item>
+        <item>app</item>
     </string-array>
 </resources>

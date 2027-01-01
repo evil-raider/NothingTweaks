@@ -6,6 +6,11 @@
     <string name="status_active_desc">Los hooks se cargaron correctamente.</string>
     <string name="status_inactive_desc">Habilita Nothing Tweaks en LSPosed, selecciona las aplicaciones objetivo y luego reinicia.</string>
 
+    <!-- Settings Integration -->
+    <string name="cat_settings_integration">Integración en Ajustes</string>
+    <string name="pref_integrate_settings_title">Mostrar en Ajustes</string>
+    <string name="pref_integrate_settings_summary">Muestra Nothing Tweaks en la parte superior de Ajustes del sistema. Puedes ocultar el icono de la app en tu lanzador si lo deseas.</string>
+
     <!-- System -->
     <string name="category_system">Sistema</string>
     
@@ -21,6 +26,8 @@
     <string name="dialog_select_app">Seleccionar aplicación</string>
     <string name="search_apps">Buscar aplicaciones…</string>
     <string name="no_apps_found">No se encontraron aplicaciones</string>
+    <string name="search_features">Buscar funciones</string>
+    <string name="no_features_found">No hay funciones coincidentes</string>
 
     <!-- Lockscreen -->
     <string name="cat_lockscreen">Pantalla de bloqueo</string>
@@ -56,8 +63,8 @@
     <string name="title_hide_ime_bar">Ocultar espacio del teclado</string>
     <string name="summary_hide_ime_bar">Elimina el espacio vacío debajo del teclado y oculta el asa de navegación al escribir</string>
 
-    <string name="pref_back_gesture_kill_title">Deslizar atrás prolongado para forzar cierre</string>
-    <string name="pref_back_gesture_kill_summary">Mantén pulsado el gesto de volver atrás y luego suéltalo para forzar el cierre de la aplicación en primer plano.</string>
+    <string name="pref_back_gesture_kill_title">Mantener Atrás para forzar cierre</string>
+    <string name="pref_back_gesture_kill_summary">Mantén presionado el gesto o botón Atrás para forzar el cierre de la app en primer plano.</string>
 
     <!-- Status bar -->
     <string name="cat_statusbar">Barra de estado</string>
@@ -69,8 +76,6 @@
     <string name="pref_max_notif_icons_summary">Número máximo de iconos de notificación para mostrar en la barra de estado y AOD. Déjalo en blanco para el predeterminado.</string>
     <string name="pref_max_notif_icons_dialog_title">Formato: X,Y (X=barra de estado, Y=AOD)</string>
 
-    <string name="pref_reduce_edge_padding_title">Reducir margen de los bordes</string>
-    <string name="pref_reduce_edge_padding_summary">Reduce el espacio vacío en los bordes izquierdo y derecho de la barra de estado.</string>
     <string name="pref_status_bar_padding_title">Margen de los bordes de la barra de estado</string>
     <string name="pref_status_bar_padding_summary">Desliza totalmente a la izquierda para el valor predeterminado</string>
     <string name="status_bar_padding_default">Predeterminado</string>
@@ -136,8 +141,6 @@
     <string name="pref_watermark_desc">Desactivado por defecto. Al activarlo dibuja "SN:" + el número de serie de tu dispositivo en cada captura de pantalla.</string>
 
     <string name="pref_record_limit">Calidad de grabación de pantalla</string>
-    <string name="pref_record_limit_desc">Fuerza un límite de resolución o fotogramas en ScreenMediaRecorder. Apagado mantiene el comportamiento de fábrica.</string>
-    
     <string name="record_limit_off">Apagado — mantener de fábrica</string>
     <string name="record_limit_720p">720p</string>
     <string name="record_limit_60fps_1080p">1080p / 60fps</string>
@@ -153,7 +156,6 @@
 
     <string name="pref_fp_color">Color personalizado</string>
     <string name="pref_fp_color_desc">Se usa cuando el aleatorio está apagado.</string>
-
     <!-- Device Features -->
     <string name="cat_features">Características del dispositivo</string>
 
@@ -191,6 +193,15 @@
     <string name="volume_steps_default">Predeterminado</string>
     <string name="pref_skip_hidden_apps_auth_title">Desbloquear aplicaciones ocultas directamente</string>
     <string name="pref_skip_hidden_apps_auth_summary">Abrir aplicaciones ocultas sin solicitar huella digital ni contraseña</string>
+    <string name="icon_pack_apps_title">Iconos no monocromáticos</string>
+    <string name="icon_pack_apps_summary">Las apps elegidas conservan su icono original, el resto se vuelve monocromático.</string>
+    <string name="icon_pack_monochrome_requirement">Sin icono monocromático</string>
+    <string name="icon_pack_select_all">Seleccionar todo</string>
+    <string name="icon_pack_deselect_all">Deseleccionar todo</string>
+    <string name="icon_pack_filter_native">Ocultar innecesarias</string>
+    <string name="icon_pack_preview">Ver iconos monocromáticos</string>
+    <string name="icon_pack_preview_off">Volver a los iconos originales</string>
+    <string name="icon_pack_load_error">No se pudo cargar la lista de apps</string>
 
     <string name="pref_hide_statusbar_icons">Ocultar más iconos de la barra de estado</string>
     <string name="pref_hide_statusbar_icons_desc">Elige iconos adicionales de la barra de estado para ocultar en tiempo real.</string>
@@ -200,4 +211,43 @@
     <string name="hide_icon_sim1">Indicador SIM 1</string>
     <string name="hide_icon_sim2">Indicador SIM 2</string>
     <string name="hide_icon_alarm">Alarma</string>
+    <string name="hide_icon_dual_sim">Indicador de doble SIM</string>
+    <string name="pref_screenshot_disable_flash">Desactivar destello de captura</string>
+    <string name="pref_screenshot_disable_flash_desc">Desactiva el destello blanco de la pantalla al hacer una captura de pantalla.</string>
+
+    <!-- Essential key -->
+    <string name="pref_essential_single_title">Botón Essential: Pulsación simple</string>
+    <string name="pref_essential_double_title">Botón Essential: Doble pulsación</string>
+    <string name="pref_essential_triple_title">Botón Essential: Triple pulsación</string>
+    <string name="pref_essential_long_title">Botón Essential: Pulsación prolongada</string>
+    <string name="pref_essential_app_title">Aplicación</string>
+    <string name="pref_essential_app_summary">Seleccionar una aplicación</string>
+    <string name="essential_action_default">Predeterminado del sistema</string>
+    <string name="essential_action_none">No hacer nada</string>
+    <string name="essential_action_flashlight">Alternar linterna</string>
+    <string name="essential_action_ringer">Cambiar modo de sonido</string>
+    <string name="essential_action_screenshot">Hacer captura de pantalla</string>
+    <string name="essential_action_app">Abrir aplicación</string>
+
+    <!-- About & Developer Credits -->
+    <string name="about_category_title">Acerca de y Créditos</string>
+    <string name="about_developer_header">DESARROLLADOR</string>
+    <string name="about_developer_name">Ayush Maurya</string>
+    <string name="about_developer_handle">Revealed SoulEven (@RevealedSoulEven)</string>
+    <string name="about_developer_url">https://github.com/RevealedSoulEven</string>
+    <string name="about_source_title">Código fuente</string>
+    <string name="about_source_summary">Repositorio de GitHub</string>
+    <string name="about_source_url">https://github.com/RevealedSoulEven/NothingTweaks</string>
+    <string name="about_issue_title">Informar de un problema</string>
+    <string name="about_issue_summary">Enviar informe de error en GitHub</string>
+    <string name="about_issue_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
+    <string name="about_feature_title">Sugerir una función</string>
+    <string name="about_feature_summary">Sugerir nuevas ideas o peticiones de funciones</string>
+    <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
+    <string name="about_tagline">Hecho con ❤ para Nothing OS</string>
+    <string name="app_version_line">Nothing Tweaks v%1$s</string>
+    <string name="toast_root_required">Permiso de root no concedido</string>
+    <string name="toast_browser_unavailable">No se puede abrir el navegador</string>
+    <string name="toast_settings_scope">Integrado en Ajustes. (Asegúrate de que \'Ajustes\' esté marcado en el ámbito de LSPosed)</string>
+    <string name="toast_reboot_required">Reinicia tu teléfono para activar esta función.</string>
 </resources>

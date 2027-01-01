@@ -6,6 +6,11 @@
     <string name="status_active_desc">Hooks are loaded successfully.</string>
     <string name="status_inactive_desc">Enable Nothing Tweaks in LSPosed, select the apps in scope, then reboot.</string>
 
+    <!-- Settings Integration -->
+    <string name="cat_settings_integration">Settings Integration</string>
+    <string name="pref_integrate_settings_title">Show in Settings</string>
+    <string name="pref_integrate_settings_summary">Display Nothing Tweaks at the top of System Settings. You can hide the app icon from your launcher yourself if desired.</string>
+
     <!-- System -->
     <string name="category_system">System</string>
     
@@ -21,6 +26,8 @@
     <string name="dialog_select_app">Select Application</string>
     <string name="search_apps">Search apps…</string>
     <string name="no_apps_found">No apps found</string>
+    <string name="search_features">Search features</string>
+    <string name="no_features_found">No matching features</string>
 
     <!-- Lockscreen -->
     <string name="cat_lockscreen">Lockscreen</string>
@@ -56,8 +63,8 @@
     <string name="title_hide_ime_bar">Hide Keyboard Space</string>
     <string name="summary_hide_ime_bar">Removes empty space under the keyboard and hides the navigation handle while typing.</string>
 
-    <string name="pref_back_gesture_kill_title">Long Swipe Back to Kill App</string>
-    <string name="pref_back_gesture_kill_summary">Hold the back swipe gesture then release to force-stop the foreground app.</string>
+    <string name="pref_back_gesture_kill_title">Back Gesture Hold to Kill App</string>
+    <string name="pref_back_gesture_kill_summary">Hold the back gesture or back button to force close the foreground app.</string>
 
     <!-- Status bar -->
     <string name="cat_statusbar">Status bar</string>
@@ -68,8 +75,6 @@
     <string name="pref_max_notif_icons_title">Notification Icon Limit</string>
     <string name="pref_max_notif_icons_summary">Maximum number of notification icons to show in the status bar and AOD. Leave blank for default.</string>
 
-    <string name="pref_reduce_edge_padding_title">Reduce Edge Padding</string>
-    <string name="pref_reduce_edge_padding_summary">Reduces the empty space at the left and right edges of the status bar.</string>
     <string name="pref_status_bar_padding_title">Status bar edge padding</string>
     <string name="pref_status_bar_padding_summary">Slide complete left for default</string>
     <string name="status_bar_padding_default">Default</string>
@@ -134,8 +139,6 @@
     <string name="pref_watermark_desc">Off by default. Turning it on draws "SN:" + your device serial onto every screenshot.</string>
 
     <string name="pref_record_limit">Screen Recorder Quality</string>
-    <string name="pref_record_limit_desc">Forces a resolution or frame-rate clamp in ScreenMediaRecorder. Off leaves stock behaviour untouched.</string>
-    
     <string name="record_limit_off">Off — leave stock</string>
     <string name="record_limit_720p">720p</string>
     <string name="record_limit_60fps_1080p">1080p / 60fps</string>
@@ -150,8 +153,7 @@
     <string name="pref_fp_random_desc">A fresh colour each time you touch the sensor. Turn this off to choose your own colour below.</string>
 
     <string name="pref_fp_color">Custom colour</string>
-    <string name="pref_fp_color_desc">Used when random is off.</string>
-
+    <string name="pref_fp_color_desc">Used when random colour is off.</string>
     <!-- Device Features -->
     <string name="cat_features">Device Features</string>
 
@@ -190,6 +192,15 @@
 
     <string name="pref_skip_hidden_apps_auth_title">Unlock hidden apps directly</string>
     <string name="pref_skip_hidden_apps_auth_summary">Open hidden apps drawer without asking for biometrics.</string>
+    <string name="icon_pack_apps_title">Non-monochrome icons</string>
+    <string name="icon_pack_apps_summary">Keep the original icon for the apps you pick. Everything else goes monochrome.</string>
+    <string name="icon_pack_monochrome_requirement">No monochrome icon</string>
+    <string name="icon_pack_select_all">Select all</string>
+    <string name="icon_pack_deselect_all">Deselect all</string>
+    <string name="icon_pack_filter_native">Hide unnecessary</string>
+    <string name="icon_pack_preview">Preview monochrome icons</string>
+    <string name="icon_pack_preview_off">Back to original icons</string>
+    <string name="icon_pack_load_error">Could not load the app list</string>
 
     <string name="pref_hide_statusbar_icons">Hide more status bar icons</string>
     <string name="pref_hide_statusbar_icons_desc">Choose additional status bar icons to hide in real time.</string>
@@ -200,6 +211,44 @@
     <string name="hide_icon_sim2">SIM 2 indicator</string>
     <string name="hide_icon_dual_sim">Dual SIM indicator</string>
     <string name="hide_icon_alarm">Alarm</string>
+    <string name="pref_screenshot_disable_flash">Disable screenshot flash</string>
+    <string name="pref_screenshot_disable_flash_desc">Disable the white screen flash when taking a screenshot.</string>
+
+    <!-- Essential key -->
+    <string name="pref_essential_single_title">Essential key: Single press</string>
+    <string name="pref_essential_double_title">Essential key: Double press</string>
+    <string name="pref_essential_triple_title">Essential key: Triple press</string>
+    <string name="pref_essential_long_title">Essential key: Long press</string>
+    <string name="pref_essential_app_title">App</string>
+    <string name="pref_essential_app_summary">Select an app</string>
+    <string name="essential_action_default">System default</string>
+    <string name="essential_action_none">Do nothing</string>
+    <string name="essential_action_flashlight">Toggle flashlight</string>
+    <string name="essential_action_ringer">Cycle sound mode</string>
+    <string name="essential_action_screenshot">Take screenshot</string>
+    <string name="essential_action_app">Open app</string>
+
+    <!-- About & Developer Credits -->
+    <string name="about_category_title">About &amp; Credits</string>
+    <string name="about_developer_header">DEVELOPER</string>
+    <string name="about_developer_name">Ayush Maurya</string>
+    <string name="about_developer_handle">Revealed SoulEven (@RevealedSoulEven)</string>
+    <string name="about_developer_url">https://github.com/RevealedSoulEven</string>
+    <string name="about_source_title">Source Code</string>
+    <string name="about_source_summary">GitHub repository</string>
+    <string name="about_source_url">https://github.com/RevealedSoulEven/NothingTweaks</string>
+    <string name="about_issue_title">Report an Issue</string>
+    <string name="about_issue_summary">Submit a bug report on GitHub</string>
+    <string name="about_issue_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=bug&amp;title=%28bug%29+</string>
+    <string name="about_feature_title">Request a Feature</string>
+    <string name="about_feature_summary">Suggest new ideas or feature requests</string>
+    <string name="about_feature_url" formatted="false">https://github.com/RevealedSoulEven/NothingTweaks/issues/new?labels=enhancement&amp;title=%28feat%29+</string>
+    <string name="about_tagline">Made with ❤ for Nothing OS</string>
+    <string name="app_version_line">Nothing Tweaks v%1$s</string>
+    <string name="toast_root_required">Root permission not granted</string>
+    <string name="toast_browser_unavailable">Unable to open browser</string>
+    <string name="toast_settings_scope">Integrated into Settings. (Make sure \'Settings\' is checked in LSPosed scope)</string>
+    <string name="toast_reboot_required">Please reboot your phone to enable this feature.</string>
 
     <!-- Notification icon limit dialog -->
     <string name="pref_max_notif_icons_dialog_title">Format: X,Y (X=status bar, Y=AOD)</string>
